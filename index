@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>马到功成之我是名媛</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+        body { background: linear-gradient(135deg, #ffd6e0 0%, #ffe5ec 30%, #e8d5f5 60%, #d5e8f5 100%); background-size: 400% 400%; animation: gradientShift 15s ease infinite; color: #5a3d5c; min-height: 100vh; padding: 8px; overflow-x: hidden; position: relative; }
+        @keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+        .sakura-container { position: fixed; top:0;left:0;right:0;bottom:0; pointer-events:none; z-index:0; overflow:hidden; }
+        .sakura { position:absolute; top:-20px; animation:sakuraFall linear infinite; opacity:0.7; font-size:1.2rem; }
+        @keyframes sakuraFall { 0%{transform:translateY(-20px) rotate(0deg) translateX(0);opacity:0.7} 25%{transform:translateY(25vh) rotate(90deg) translateX(30px)} 50%{transform:translateY(50vh) rotate(180deg) translateX(-20px);opacity:0.5} 75%{transform:translateY(75vh) rotate(270deg) translateX(40px)} 100%{transform:translateY(105vh) rotate(360deg) translateX(10px);opacity:0} }
+        .container { max-width:500px; margin:0 auto; padding-bottom:70px; position:relative; z-index:1; }
+        .glass-card { background:rgba(255,255,255,0.75); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.5); border-radius:16px; box-shadow:0 4px 20px rgba(255,141,166,0.12); }
+        .game-header { text-align:center; margin-bottom:8px; padding:10px 12px; background:linear-gradient(135deg,#ff8ba0,#ff5c8d,#e066a0); border-radius:16px; box-shadow:0 4px 15px rgba(255,92,141,0.3); color:white; position:relative; overflow:hidden; }
+        .game-header::before { content:''; position:absolute; top:-50%;left:-50%; width:200%;height:200%; background:radial-gradient(circle,rgba(255,255,255,0.15) 0%,transparent 60%); animation:shimmer 4s ease-in-out infinite; }
+        @keyframes shimmer { 0%,100%{transform:translate(-30%,-30%)} 50%{transform:translate(30%,30%)} }
+        .game-title { font-size:1.4rem; font-weight:bold; text-shadow:2px 2px 4px rgba(0,0,0,0.2); position:relative; }
+        .game-subtitle { font-size:0.75rem; opacity:0.9; position:relative; }
+        .horse-icon { position:absolute; font-size:2rem; opacity:0.2; top:8px; right:10px; transform:rotate(15deg); }
+        .heroine-card { padding:10px 12px; margin-bottom:8px; display:flex; align-items:center; border:2px dashed rgba(255,139,160,0.5); }
+        .avatar-container { position:relative; width:56px; height:56px; margin-right:10px; flex-shrink:0; }
+        .avatar { width:100%;height:100%; border-radius:50%; background:linear-gradient(135deg,#ff8ba0,#ffccd5); display:flex;align-items:center;justify-content:center; font-size:1.8rem; color:white; border:2px solid white; }
+        .beauty-badge { position:absolute; bottom:-2px; right:-2px; background:linear-gradient(135deg,#ff5c8d,#ff3366); color:white; width:24px;height:24px; border-radius:50%; display:flex;align-items:center;justify-content:center; font-size:0.65rem; font-weight:bold; border:2px solid white; }
+        .title-badge { position:absolute; top:-5px; left:50%; transform:translateX(-50%); background:linear-gradient(135deg,#ffd700,#ffaa00); color:#5a3d5c; padding:1px 6px; border-radius:6px; font-size:0.55rem; font-weight:bold; white-space:nowrap; }
+        .heroine-info { flex:1; min-width:0; }
+        .heroine-top-row { display:flex; align-items:center; gap:6px; margin-bottom:3px; }
+        .name-label { font-weight:bold; color:#5a3d5c; font-size:0.8rem; white-space:nowrap; }
+        .name-input { flex:1; padding:3px 8px; border:1.5px solid rgba(255,139,160,0.5); border-radius:8px; font-size:0.85rem; background:rgba(255,245,247,0.8); color:#5a3d5c; min-width:0; }
+        .heroine-meta { display:flex; flex-wrap:wrap; gap:4px 8px; font-size:0.72rem; color:#7a5a7c; align-items:center; }
+        .season-badge { display:inline-block; padding:1px 6px; border-radius:6px; font-size:0.65rem; font-weight:bold; }
+        .season-spring{background:#e8f5e9;color:#4caf50} .season-summer{background:#fff3e0;color:#ff9800} .season-autumn{background:#fbe9e7;color:#ff5722} .season-winter{background:#e3f2fd;color:#2196f3}
+        .status-bar { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:4px; margin-bottom:8px; }
+        .status-item { padding:6px 2px; text-align:center; }
+        .status-ring { width:42px;height:42px; margin:0 auto 2px; position:relative; }
+        .status-ring svg { width:100%;height:100%; transform:rotate(-90deg); }
+        .status-ring .ring-bg { fill:none; stroke:#f0f0f0; stroke-width:4; }
+        .status-ring .ring-fill { fill:none; stroke-width:4; stroke-linecap:round; transition:stroke-dashoffset 0.8s ease; }
+        .status-ring .ring-value { position:absolute; top:50%;left:50%; transform:translate(-50%,-50%); font-size:0.7rem; font-weight:bold; }
+        .status-label { font-size:0.6rem; color:#7a5a7c; }
+        .ring-energy{stroke:#4cd964} .ring-beauty{stroke:#ff5c8d} .ring-money{stroke:#5ac8fa} .ring-mood{stroke:#ffcc00}
+        .val-energy{color:#4cd964} .val-beauty{color:#ff5c8d} .val-money{color:#5ac8fa} .val-mood{color:#ffcc00}
+        /* 活动网格 - 核心操作区 */
+        .activity-section { padding:10px; margin-bottom:8px; }
+        .section-title { font-size:0.95rem; font-weight:bold; margin-bottom:8px; color:#5a3d5c; display:flex; align-items:center; }
+        .section-title i { margin-right:6px; color:#ff5c8d; }
+        .activity-tabs { display:flex; gap:4px; margin-bottom:10px; }
+        .activity-tab { flex:1; padding:8px 4px; border:none; border-radius:10px; font-size:0.8rem; font-weight:bold; cursor:pointer; transition:all 0.25s; background:rgba(240,240,240,0.6); color:#7a5a7c; }
+        .activity-tab.active { color:white; box-shadow:0 2px 8px rgba(0,0,0,0.15); }
+        .activity-tab.tab-study.active { background:linear-gradient(135deg,#60a5fa,#3b82f6); }
+        .activity-tab.tab-work.active { background:linear-gradient(135deg,#5ac8fa,#0ea5e9); }
+        .activity-tab.tab-rest.active { background:linear-gradient(135deg,#4cd964,#22c55e); }
+        .activity-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .activity-btn { display:flex; align-items:center; gap:8px; padding:10px; border-radius:12px; background:rgba(255,245,247,0.85); backdrop-filter:blur(8px); border:2px solid transparent; cursor:pointer; transition:all 0.25s; min-height:48px; text-align:left; }
+        .activity-btn:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(255,141,166,0.2); border-color:rgba(255,139,160,0.4); }
+        .activity-btn:active { transform:scale(0.97); }
+        .activity-btn .act-icon { font-size:1.4rem; color:#ff5c8d; flex-shrink:0; width:28px; text-align:center; }
+        .activity-btn .act-info { flex:1; min-width:0; }
+        .activity-btn .act-name { font-size:0.8rem; font-weight:bold; color:#5a3d5c; }
+        .activity-btn .act-cost { font-size:0.6rem; color:#999; margin-top:1px; }
+        .activity-btn.work-btn { background:rgba(240,248,255,0.85); }
+        .activity-btn.work-btn .act-icon { color:#5ac8fa; }
+        .activity-btn.rest-btn { background:rgba(240,255,240,0.85); }
+        .activity-btn.rest-btn .act-icon { color:#4cd964; }
+
+        /* 属性面板 - 可折叠 */
+        .collapsible-header { display:flex; justify-content:space-between; align-items:center; cursor:pointer; padding:10px 12px; user-select:none; }
+        .collapsible-header .toggle-icon { transition:transform 0.3s; font-size:0.8rem; color:#999; }
+        .collapsible-header.open .toggle-icon { transform:rotate(180deg); }
+        .collapsible-body { max-height:0; overflow:hidden; transition:max-height 0.35s ease; padding:0 12px; }
+        .collapsible-body.open { max-height:600px; padding:0 12px 12px; }
+        .attribute { margin-bottom:10px; }
+        .attribute-header { display:flex; justify-content:space-between; margin-bottom:4px; }
+        .attribute-name { font-weight:bold; color:#5a3d5c; font-size:0.8rem; }
+        .attribute-value { font-weight:bold; font-size:0.8rem; }
+        .progress-container { height:10px; background:rgba(240,240,240,0.8); border-radius:5px; overflow:hidden; }
+        .progress-fill { height:100%; border-radius:5px; transition:width 0.8s ease; position:relative; overflow:hidden; }
+        .progress-fill::after { content:''; position:absolute; top:0;left:0;right:0;bottom:0; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent); animation:progressGlow 2s ease-in-out infinite; }
+        @keyframes progressGlow { 0%,100%{transform:translateX(-100%)} 50%{transform:translateX(100%)} }
+        .bar-beauty{background:linear-gradient(90deg,#ff8ba0,#ff5c8d)} .bar-charm{background:linear-gradient(90deg,#a78bfa,#7c3aed)} .bar-knowledge{background:linear-gradient(90deg,#60a5fa,#3b82f6)} .bar-art{background:linear-gradient(90deg,#34d399,#10b981)}
+        .val-beauty-text{color:#ff5c8d} .val-charm-text{color:#7c3aed} .val-knowledge-text{color:#3b82f6} .val-art-text{color:#10b981}
+        .radar-container { width:180px;height:180px; margin:10px auto 0; }
+        .radar-container canvas { width:100%;height:100%; }
+
+        /* 底部导航 - 4tab */
+        .nav-bar { position:fixed; bottom:0;left:0;right:0; background:rgba(255,255,255,0.95); backdrop-filter:blur(15px); display:flex; justify-content:space-around; padding:6px 10px 10px; border-top:1px solid rgba(255,204,213,0.4); box-shadow:0 -3px 15px rgba(0,0,0,0.05); z-index:100; }
+        .nav-btn { display:flex; flex-direction:column; align-items:center; color:#7a5a7c; font-size:0.65rem; transition:all 0.3s; cursor:pointer; padding:4px 8px; border-radius:10px; background:none; border:none; font-weight:bold; position:relative; }
+        .nav-btn:active { transform:scale(0.92); }
+        .nav-btn .nav-emoji { font-size:1.2rem; margin-bottom:1px; }
+        .nav-btn.active { color:#ff5c8d; }
+        .nav-badge { position:absolute; top:0; right:2px; width:16px; height:16px; background:#ff3b30; color:white; border-radius:50%; font-size:0.5rem; display:flex; align-items:center; justify-content:center; font-weight:bold; animation:badgePop 0.4s cubic-bezier(0.175,0.885,0.32,1.275); }
+        @keyframes badgePop { 0%{transform:scale(0)} 60%{transform:scale(1.3)} 100%{transform:scale(1)} }
+
+        /* 剧情弹窗 */
+        .story-popup-icon { text-align:center; font-size:2.5rem; margin-bottom:8px; }
+        .story-popup-title { text-align:center; font-size:1.1rem; font-weight:bold; color:#ff5c8d; margin-bottom:10px; }
+        .story-popup-desc { font-size:0.88rem; color:#5a3d5c; line-height:1.6; margin-bottom:15px; background:#fff5f7; border-radius:10px; padding:12px; }
+
+        /* 页面切换 */
+        .page { display:none; }
+        .page.active { display:block; }
+
+        /* 社交页面 */
+        .npc-card { padding:12px; margin-bottom:8px; display:flex; align-items:center; gap:10px; cursor:pointer; transition:all 0.25s; }
+        .npc-card:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(255,141,166,0.15); }
+        .npc-avatar { width:48px;height:48px; border-radius:50%; display:flex;align-items:center;justify-content:center; font-size:1.6rem; flex-shrink:0; }
+        .npc-info { flex:1; }
+        .npc-name { font-weight:bold; font-size:0.9rem; color:#5a3d5c; }
+        .npc-role { font-size:0.7rem; color:#999; margin-top:1px; }
+        .npc-favor { display:flex; align-items:center; gap:4px; margin-top:4px; }
+        .favor-bar { flex:1; height:6px; background:#f0f0f0; border-radius:3px; overflow:hidden; }
+        .favor-fill { height:100%; border-radius:3px; transition:width 0.5s; }
+        .favor-text { font-size:0.65rem; font-weight:bold; min-width:30px; text-align:right; }
+        .social-used { text-align:center; padding:15px; color:#999; font-size:0.85rem; }
+
+        /* 抽屉 */
+
+
+        /* 商店 */
+        .shop-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+        .shop-item { border-radius:14px; padding:12px; text-align:center; transition:all 0.3s; position:relative; overflow:hidden; }
+        .shop-item:hover { transform:translateY(-2px); }
+        .shop-item.rarity-normal { border:2px solid rgba(200,200,200,0.5); }
+        .shop-item.rarity-rare { border:2px solid rgba(100,149,237,0.6); box-shadow:0 0 10px rgba(100,149,237,0.15); }
+        .shop-item.rarity-legendary { border:2px solid rgba(255,215,0,0.6); box-shadow:0 0 12px rgba(255,215,0,0.2); }
+        .rarity-tag { position:absolute; top:6px; right:6px; padding:1px 5px; border-radius:5px; font-size:0.55rem; font-weight:bold; }
+        .rarity-tag.rare { background:#e3f2fd; color:#1976d2; }
+        .rarity-tag.legendary { background:#fff8e1; color:#f57f17; }
+        .item-icon { font-size:1.5rem; margin-bottom:6px; color:#ff5c8d; }
+        .item-name { font-weight:bold; margin-bottom:3px; color:#5a3d5c; font-size:0.8rem; }
+        .item-desc { font-size:0.68rem; color:#7a5a7c; margin-bottom:6px; min-height:28px; line-height:1.3; }
+        .item-cost { color:#ff5c8d; font-weight:bold; margin-bottom:6px; font-size:0.8rem; }
+        .buy-btn { background:linear-gradient(135deg,#ff8ba0,#ff5c8d); color:white; border:none; padding:6px 14px; border-radius:8px; cursor:pointer; transition:all 0.3s; font-size:0.8rem; }
+        .buy-btn:hover { transform:scale(1.05); }
+        .buy-btn:disabled { background:#ccc; cursor:not-allowed; transform:none; }
+
+        /* 背包/线索 */
+        .clue-item { border-radius:12px; padding:10px; margin-bottom:8px; display:flex; align-items:center; border:1px solid rgba(255,204,213,0.5); }
+        .clue-icon { width:44px;height:44px; background:linear-gradient(135deg,#ffccd5,#ff8ba0); border-radius:10px; display:flex;align-items:center;justify-content:center; margin-right:10px; font-size:1.3rem; color:white; flex-shrink:0; }
+        .clue-info { flex:1; }
+        .clue-name { font-weight:bold; margin-bottom:3px; color:#5a3d5c; font-size:0.85rem; }
+        .clue-desc { font-size:0.75rem; color:#7a5a7c; }
+        .clue-locked { opacity:0.5; }
+        .puzzle-btn { display:block; width:100%; background:linear-gradient(90deg,#4cd964,#5ac8fa); color:white; border:none; padding:12px; border-radius:12px; font-size:0.95rem; font-weight:bold; margin-top:12px; cursor:pointer; }
+        .puzzle-btn:disabled { background:#ccc; cursor:not-allowed; }
+        .achievement-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+        .achievement-badge { text-align:center; padding:10px 4px; border-radius:10px; background:rgba(240,240,240,0.5); transition:all 0.3s; }
+        .achievement-badge.unlocked { background:linear-gradient(135deg,rgba(255,215,0,0.15),rgba(255,170,0,0.15)); border:1px solid rgba(255,215,0,0.4); }
+        .achievement-badge.locked { opacity:0.4; filter:grayscale(1); }
+        .achievement-icon { font-size:1.5rem; margin-bottom:3px; }
+        .achievement-name { font-size:0.6rem; color:#5a3d5c; font-weight:bold; }
+
+        /* 剧情 */
+        .story-item { border-radius:12px; padding:12px; margin-bottom:8px; border:1px solid rgba(255,204,213,0.5); background:rgba(255,245,247,0.5); }
+        .story-title { font-weight:bold; margin-bottom:5px; color:#ff5c8d; display:flex; align-items:center; font-size:0.9rem; }
+        .story-title i { margin-right:6px; }
+        .story-desc { font-size:0.8rem; color:#5a3d5c; line-height:1.5; }
+
+        /* 模态框 */
+        .modal { display:none; position:fixed; top:0;left:0;right:0;bottom:0; background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); z-index:1000; align-items:center; justify-content:center; padding:15px; }
+        .modal-content { background:white; border-radius:18px; padding:20px; max-width:420px; width:100%; max-height:80vh; overflow-y:auto; position:relative; animation:modalBounce 0.4s cubic-bezier(0.175,0.885,0.32,1.275); border:2px solid rgba(255,92,141,0.3); box-shadow:0 20px 60px rgba(0,0,0,0.2); }
+        @keyframes modalBounce { 0%{opacity:0;transform:scale(0.7)} 60%{transform:scale(1.03)} 100%{opacity:1;transform:scale(1)} }
+        .modal-title { font-size:1.2rem; font-weight:bold; margin-bottom:12px; color:#ff5c8d; text-align:center; }
+        .modal-text { margin-bottom:12px; line-height:1.6; color:#5a3d5c; font-size:0.9rem; }
+        .option-list { display:flex; flex-direction:column; gap:8px; }
+        .option { background:#fff5f7; border-radius:10px; padding:12px; cursor:pointer; transition:all 0.3s; border:2px solid transparent; }
+        .option:hover { background:white; border-color:#ff8ba0; transform:translateX(5px); }
+        .option-effect { font-size:0.8rem; color:#ff5c8d; margin-top:4px; font-weight:bold; }
+        .close-btn { position:absolute; top:10px; right:12px; background:none; border:none; font-size:1.3rem; color:#ff5c8d; cursor:pointer; }
+        .close-btn:hover { transform:rotate(90deg); }
+        .activity-modal-info { background:#fff5f7; border-radius:10px; padding:12px; margin-bottom:12px; }
+        .activity-modal-info .am-name { font-size:1rem; font-weight:bold; color:#5a3d5c; margin-bottom:3px; }
+        .activity-modal-info .am-desc { font-size:0.8rem; color:#7a5a7c; margin-bottom:8px; }
+        .activity-modal-info .am-cost { font-size:0.8rem; color:#ff5c8d; font-weight:bold; }
+        .activity-modal-info .am-effects { font-size:0.8rem; color:#4cd964; font-weight:bold; margin-top:3px; }
+        .am-start-btn { display:block; width:100%; background:linear-gradient(135deg,#ff8ba0,#ff5c8d); color:white; border:none; padding:12px; border-radius:12px; font-size:1rem; font-weight:bold; cursor:pointer; box-shadow:0 4px 15px rgba(255,92,141,0.3); }
+        .am-start-btn:disabled { background:#ccc; cursor:not-allowed; box-shadow:none; }
+        .confirm-btn { display:block; width:100%; background:linear-gradient(135deg,#ff8ba0,#ff5c8d); color:white; border:none; padding:12px; border-radius:12px; font-size:1rem; font-weight:bold; margin-top:15px; cursor:pointer; }
+
+        /* Toast */
+        .toast-container { position:fixed; bottom:75px; left:50%; transform:translateX(-50%); z-index:2000; display:flex; flex-direction:column-reverse; align-items:center; gap:6px; pointer-events:none; }
+        .toast { background:rgba(90,61,92,0.92); backdrop-filter:blur(10px); color:white; padding:10px 20px; border-radius:10px; font-size:0.85rem; max-width:320px; text-align:center; animation:toastIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275); pointer-events:auto; }
+        .toast.toast-out { animation:toastOut 0.3s ease forwards; }
+        @keyframes toastIn { 0%{opacity:0;transform:translateY(30px) scale(0.9)} 100%{opacity:1;transform:translateY(0) scale(1)} }
+        @keyframes toastOut { 0%{opacity:1;transform:translateY(0)} 100%{opacity:0;transform:translateY(-20px)} }
+        .value-up { color:#4cd964; font-weight:bold; animation:pop 0.5s; }
+        .value-down { color:#ff3b30; font-weight:bold; animation:pop 0.5s; }
+        @keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.3)} 100%{transform:scale(1)} }
+
+        /* 季节事件横幅 */
+        .season-event-banner { padding:10px 12px; margin-bottom:8px; border-radius:12px; text-align:center; cursor:pointer; transition:all 0.3s; animation:pulse 2s infinite; }
+        .season-event-banner:hover { transform:scale(1.02); }
+        @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(255,92,141,0.3)} 50%{box-shadow:0 0 0 8px rgba(255,92,141,0)} }
+        .season-event-banner .seb-title { font-weight:bold; font-size:0.9rem; }
+        .season-event-banner .seb-desc { font-size:0.7rem; margin-top:2px; opacity:0.8; }
+
+        /* 结局页面 */
+        .ending-card { text-align:center; padding:20px; }
+        .ending-icon { font-size:4rem; margin-bottom:10px; }
+        .ending-title { font-size:1.5rem; font-weight:bold; color:#ff5c8d; margin-bottom:8px; }
+        .ending-desc { font-size:0.9rem; color:#5a3d5c; line-height:1.6; margin-bottom:15px; }
+
+        @media (max-width:400px) {
+            .game-title { font-size:1.2rem; }
+            .shop-grid { grid-template-columns:1fr; }
+            .achievement-grid { grid-template-columns:1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="sakura-container" id="sakuraContainer"></div>
+<div class="toast-container" id="toastContainer"></div>
+<div class="container" id="mainContainer">
+    <!-- 游戏标题 -->
+    <div class="game-header">
+        <i class="fas fa-horse horse-icon"></i>
+        <h1 class="game-title">马到功成之我是名媛</h1>
+        <p class="game-subtitle">沙雕版 · 距豪门盛宴 <span id="daysLeft">365</span>天</p>
+    </div>
+
+    <!-- 女主卡片(合并周信息) -->
+    <div class="heroine-card glass-card">
+        <div class="avatar-container">
+            <div class="title-badge" id="titleBadge">村姑</div>
+            <div class="avatar"><i class="fas fa-crown"></i></div>
+            <div class="beauty-badge" id="beautyBadge">30</div>
+        </div>
+        <div class="heroine-info">
+            <div class="heroine-top-row">
+                <div class="name-label">女主:</div>
+                <input type="text" id="heroineName" class="name-input" value="铁柱" maxlength="10">
+            </div>
+            <div class="heroine-meta">
+                <span>第<span id="weekNumber">1</span>周</span>
+                <span id="seasonText" class="season-badge season-spring">春季</span>
+                <span>心情倍率 <span id="moodMultiplier" class="mood-mult" style="color:#ff5c8d">×1.0</span></span>
+                <span>信托:<span id="trustFund">49500</span>元</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 状态栏 -->
+    <div class="status-bar">
+        <div class="status-item glass-card">
+            <div class="status-ring"><svg viewBox="0 0 40 40"><circle class="ring-bg" cx="20" cy="20" r="16"/><circle class="ring-fill ring-energy" id="ringEnergy" cx="20" cy="20" r="16" stroke-dasharray="100.53" stroke-dashoffset="0"/></svg><div class="ring-value val-energy" id="energyValue">100</div></div>
+            <div class="status-label">体力</div>
+        </div>
+        <div class="status-item glass-card">
+            <div class="status-ring"><svg viewBox="0 0 40 40"><circle class="ring-bg" cx="20" cy="20" r="16"/><circle class="ring-fill ring-beauty" id="ringBeauty" cx="20" cy="20" r="16" stroke-dasharray="100.53" stroke-dashoffset="70.37"/></svg><div class="ring-value val-beauty" id="beautyValue">30</div></div>
+            <div class="status-label">颜值</div>
+        </div>
+        <div class="status-item glass-card">
+            <div class="status-ring"><svg viewBox="0 0 40 40"><circle class="ring-bg" cx="20" cy="20" r="16"/><circle class="ring-fill ring-money" id="ringMoney" cx="20" cy="20" r="16" stroke-dasharray="100.53" stroke-dashoffset="50.27"/></svg><div class="ring-value val-money" id="moneyValue">5K</div></div>
+            <div class="status-label">资金</div>
+        </div>
+        <div class="status-item glass-card">
+            <div class="status-ring"><svg viewBox="0 0 40 40"><circle class="ring-bg" cx="20" cy="20" r="16"/><circle class="ring-fill ring-mood" id="ringMood" cx="20" cy="20" r="16" stroke-dasharray="100.53" stroke-dashoffset="20.11"/></svg><div class="ring-value val-mood" id="moodValue">80</div></div>
+            <div class="status-label">心情</div>
+        </div>
+    </div>
+
+    <!-- 季节事件横幅(动态显示) -->
+    <div id="seasonEventBanner" class="season-event-banner glass-card" style="display:none"></div>
+
+    <!-- === 页面区域 === -->
+    <!-- 行程页 -->
+    <div class="page active" id="pageSchedule">
+        <div class="activity-section glass-card">
+            <div class="section-title"><i class="fas fa-calendar-alt"></i> 本周行程</div>
+            <div class="activity-tabs">
+                <button class="activity-tab tab-study active" onclick="switchTab('study')"><i class="fas fa-book"></i> 学习</button>
+                <button class="activity-tab tab-work" onclick="switchTab('work')"><i class="fas fa-briefcase"></i> 打工</button>
+                <button class="activity-tab tab-rest" onclick="switchTab('rest')"><i class="fas fa-couch"></i> 休息</button>
+            </div>
+            <div class="activity-grid" id="activityGrid"></div>
+        </div>
+        <!-- 属性面板(可折叠,默认收起) -->
+        <div class="glass-card" style="margin-bottom:8px">
+            <div class="collapsible-header" id="attrToggle">
+                <div class="section-title" style="margin-bottom:0"><i class="fas fa-chart-line"></i> 属性面板</div>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="collapsible-body" id="attrBody">
+                <div class="attribute"><div class="attribute-header"><div class="attribute-name">颜值仪态</div><div class="attribute-value val-beauty-text" id="beautyPercent">30/100</div></div><div class="progress-container"><div class="progress-fill bar-beauty" id="beautyBar" style="width:30%"></div></div></div>
+                <div class="attribute"><div class="attribute-header"><div class="attribute-name">气质谈吐</div><div class="attribute-value val-charm-text" id="charmPercent">20/100</div></div><div class="progress-container"><div class="progress-fill bar-charm" id="charmBar" style="width:20%"></div></div></div>
+                <div class="attribute"><div class="attribute-header"><div class="attribute-name">学识智慧</div><div class="attribute-value val-knowledge-text" id="knowledgePercent">40/100</div></div><div class="progress-container"><div class="progress-fill bar-knowledge" id="knowledgeBar" style="width:40%"></div></div></div>
+                <div class="attribute"><div class="attribute-header"><div class="attribute-name">艺术修养</div><div class="attribute-value val-art-text" id="artPercent">15/100</div></div><div class="progress-container"><div class="progress-fill bar-art" id="artBar" style="width:15%"></div></div></div>
+                <div class="radar-container"><canvas id="radarCanvas" width="180" height="180"></canvas></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 社交页 -->
+    <div class="page" id="pageSocial">
+        <div class="glass-card" style="padding:10px 12px;margin-bottom:8px">
+            <div class="section-title"><i class="fas fa-users"></i> 社交圈 <span style="font-size:0.7rem;color:#999;margin-left:6px">每周可互动1次</span></div>
+            <div id="npcList"></div>
+            <div id="socialUsedMsg" class="social-used" style="display:none">本周已互动，下周再来吧~</div>
+        </div>
+    </div>
+
+    <!-- 商店页(内联) -->
+    <div class="page" id="pageShop">
+        <div class="glass-card" style="padding:10px 12px;margin-bottom:8px">
+            <div class="section-title"><i class="fas fa-shopping-bag"></i> 沙雕商店</div>
+            <div class="shop-grid" id="shopGrid"></div>
+        </div>
+    </div>
+
+    <!-- 更多页 -->
+    <div class="page" id="pageMore">
+        <div class="glass-card" style="padding:10px 12px;margin-bottom:8px">
+            <div class="section-title"><i class="fas fa-suitcase"></i> 线索收集</div>
+            <div id="cluesList">
+                <div class="clue-item glass-card" id="clue1"><div class="clue-icon"><i class="fas fa-clock"></i></div><div class="clue-info"><div class="clue-name">线索1：爷爷的沙雕怀表</div><div class="clue-desc">背面刻着"SM 1978"</div></div></div>
+                <div class="clue-item glass-card clue-locked" id="clue2"><div class="clue-icon"><i class="fas fa-image"></i></div><div class="clue-info"><div class="clue-name">线索2：褪色自拍</div><div class="clue-desc">??? 躺平摸鱼时有几率发现 ???</div></div></div>
+                <div class="clue-item glass-card clue-locked" id="clue3"><div class="clue-icon"><i class="fas fa-book"></i></div><div class="clue-info"><div class="clue-name">线索3：加密日记本</div><div class="clue-desc">??? 需要学识>60才能看懂 ???</div></div></div>
+            </div>
+            <button class="puzzle-btn" id="puzzleBtn" disabled>收集3个线索解锁密室解谜</button>
+        </div>
+        <div class="glass-card" style="padding:10px 12px;margin-bottom:8px">
+            <div class="section-title"><i class="fas fa-trophy"></i> 成就徽章</div>
+            <div class="achievement-grid" id="achievementGrid"></div>
+        </div>
+    </div>
+
+    <!-- 剧情页 -->
+    <div class="page" id="pageStory">
+        <div class="glass-card" style="padding:10px 12px;margin-bottom:8px">
+            <div class="section-title"><i class="fas fa-book-open"></i> 剧情进展</div>
+            <div id="storyList">
+                <div class="story-item glass-card"><div class="story-title"><i class="fas fa-star"></i> 开局剧情</div><div class="story-desc">你，<span id="heroineNameStory">铁柱</span>，一个普通沙雕女大学生，某天突然收到神秘快递。信上说你是亚洲船王的私生女，有资格继承亿万家产，但必须在一年的豪门盛宴上通过考验。</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航 4tab -->
+    <div class="nav-bar">
+        <button class="nav-btn active" data-page="pageSchedule"><span class="nav-emoji">📋</span><span>行程</span></button>
+        <button class="nav-btn" data-page="pageSocial"><span class="nav-emoji">💬</span><span>社交</span></button>
+        <button class="nav-btn" data-page="pageShop"><span class="nav-emoji">🛒</span><span>商店</span></button>
+        <button class="nav-btn" data-page="pageStory" id="navStoryBtn"><span class="nav-emoji">📖</span><span>剧情</span></button>
+        <button class="nav-btn" data-page="pageMore"><span class="nav-emoji">📦</span><span>更多</span></button>
+    </div>
+</div>
+
+<!-- 活动确认弹窗 -->
+<div class="modal" id="activityModal"><div class="modal-content"><button class="close-btn" id="closeActivityModal">&times;</button><h2 class="modal-title" id="activityModalTitle">活动确认</h2><div class="activity-modal-info" id="activityModalInfo"><div class="am-name" id="amName"></div><div class="am-desc" id="amDesc"></div><div class="am-cost" id="amCost"></div><div class="am-effects" id="amEffects"></div></div><div id="activityModalResult" style="display:none"></div><button class="am-start-btn" id="amStartBtn">开始活动</button></div></div>
+<!-- 随机事件 -->
+<div class="modal" id="eventModal"><div class="modal-content"><button class="close-btn" id="closeEventModal">&times;</button><h2 class="modal-title" id="eventTitle">随机事件</h2><p class="modal-text" id="eventText"></p><div class="option-list" id="eventOptions"></div></div></div>
+<!-- 季节事件 -->
+<div class="modal" id="seasonEventModal"><div class="modal-content"><button class="close-btn" id="closeSeasonEvent">&times;</button><h2 class="modal-title" id="seasonEventTitle"></h2><p class="modal-text" id="seasonEventText"></p><div class="option-list" id="seasonEventOptions"></div></div></div>
+<!-- NPC互动 -->
+<div class="modal" id="npcModal"><div class="modal-content"><button class="close-btn" id="closeNpcModal">&times;</button><h2 class="modal-title" id="npcModalTitle"></h2><p class="modal-text" id="npcModalText"></p><div class="option-list" id="npcModalOptions"></div></div></div>
+<!-- 结局 -->
+<div class="modal" id="endingModal"><div class="modal-content"><div class="ending-card"><div class="ending-icon" id="endingIcon"></div><div class="ending-title" id="endingTitle"></div><div class="ending-desc" id="endingDesc"></div><button class="confirm-btn" onclick="location.reload()">重新开始</button></div></div></div>
+<!-- 剧情触发弹窗 -->
+<div class="modal" id="storyModal"><div class="modal-content"><button class="close-btn" id="closeStoryModal">&times;</button><div class="story-popup-icon" id="storyPopupIcon"></div><div class="story-popup-title" id="storyPopupTitle"></div><div class="story-popup-desc" id="storyPopupDesc"></div><button class="confirm-btn" id="storyPopupOk">知道了</button></div></div>
+<!-- 豪门宴会 -->
+<div class="modal" id="banquetModal"><div class="modal-content"><h2 class="modal-title">🎉 豪门盛宴邀请函 🎉</h2><p class="modal-text">恭喜<span id="heroineNameDisplay">铁柱</span>小姐！经过<span id="totalWeeks">2</span>周的努力，颜值已达100！</p><p class="modal-text" style="color:#ff5c8d;font-weight:bold">🎊 恭喜达成第一阶段目标！</p><button class="confirm-btn" id="closeBanquetModal">确认</button></div></div>
+<!-- 解谜 -->
+<div class="modal" id="puzzleModal"><div class="modal-content"><h2 class="modal-title">🔍 密室解谜 🔍</h2><p class="modal-text">你来到爷爷的私人图书馆密室，将老怀表的时间调到7:15，暗格缓缓打开...</p><p class="modal-text">里面是一份真正的遗嘱副本！原来你并非唯一的继承人！</p><p class="modal-text" style="color:#4cd964;font-weight:bold">气质永久+10，解锁家族秘辛剧情线！</p><button class="confirm-btn" id="closePuzzleModal">确认</button></div></div>
+<!-- 教程 -->
+<div class="modal" id="tutorialModal"><div class="modal-content"><h2 class="modal-title">🎮 游戏教程</h2><p class="modal-text">欢迎来到《马到功成之我是名媛》沙雕版！</p><p class="modal-text">你是船王的私生女，需要在52周内提升自己！</p><p class="modal-text"><strong>🎯 目标：</strong>提升各项属性，52周后根据属性和好感度触发不同结局！</p><p class="modal-text"><strong>📅 玩法：</strong>每周安排活动+社交互动。心情>80效果×1.5，心情<30效果×0.7。每13周有季节特殊事件！</p><button class="confirm-btn" id="closeTutorialModal">开始游戏！</button></div></div>
+
+<script>
+// ==================== 游戏数据 ====================
+const gameData = {
+    heroineName: "铁柱", week: 1, daysLeft: 365,
+    beauty: 30, charm: 20, knowledge: 40, art: 15,
+    energy: 100, money: 5000, trustFund: 49500, mood: 80,
+    selectedActivity: null, clues: 1, season: 0,
+    title: "村姑", socialUsedThisWeek: false,
+    npcFavor: { butler: 20, prince: 0, bestie: 10, rival: 0 },
+    seasonEventTriggered: [false, false, false, false],
+    achievements: { beauty50:false, banquet:false, puzzle:false, charm40:false, knowledge60:false, art50:false, allStat50:false, halfYear:false },
+    achievementList: [
+        { id:'firstWeek', name:'初来乍到', icon:'🌟', desc:'完成第一周', unlocked:false },
+        { id:'rich', name:'小富婆', icon:'💰', desc:'资金超过50000', unlocked:false },
+        { id:'beauty50', name:'小有姿色', icon:'💄', desc:'颜值达到50', unlocked:false },
+        { id:'charm40', name:'气质初现', icon:'🍷', desc:'气质达到40', unlocked:false },
+        { id:'knowledge60', name:'学霸附体', icon:'📚', desc:'学识达到60', unlocked:false },
+        { id:'art50', name:'艺术新星', icon:'🎹', desc:'艺术达到50', unlocked:false },
+        { id:'allStat50', name:'全能名媛', icon:'👑', desc:'全属性≥50', unlocked:false },
+        { id:'moodMaster', name:'快乐达人', icon:'😊', desc:'心情保持100', unlocked:false },
+        { id:'shopaholic', name:'购物狂', icon:'🛍️', desc:'购买5次商品', unlocked:false },
+    ],
+    shopBuyCount: 0, inventory: {}, tutorialSeen: false, gameEnded: false
+};
+
+const SEASONS = ['春季','夏季','秋季','冬季'];
+const SEASON_CLASSES = ['season-spring','season-summer','season-autumn','season-winter'];
+const TITLES = [{name:'村姑',min:0},{name:'淑女',min:30},{name:'名媛',min:55},{name:'女王',min:80}];
+
+// ==================== NPC系统 ====================
+const npcs = {
+    butler: { name:'管家老王', role:'忠心管家·导师', emoji:'🧓', color:'#8B7355',
+        interactions: [
+            { text:'请教礼仪知识', effects:{charm:3,knowledge:2}, favor:5, msg:'老王耐心教你西餐礼仪' },
+            { text:'聊聊爷爷的往事', effects:{knowledge:3}, favor:8, msg:'老王讲了爷爷年轻时的趣事' },
+            { text:'请他帮忙打探消息', effects:{}, favor:3, msg:'老王答应帮你留意' }
+        ]},
+    prince: { name:'富二代少爷', role:'攻略对象', emoji:'🤴', color:'#4169E1',
+        interactions: [
+            { text:'一起喝咖啡', effects:{charm:2,mood:8}, favor:6, msg:'聊得很开心，气氛不错' },
+            { text:'请教投资理财', effects:{knowledge:3,money:1000}, favor:4, msg:'他分享了一些理财心得' },
+            { text:'邀请看展览', effects:{art:3,charm:2}, favor:8, req:()=>gameData.art>30, msg:'他对你的艺术品味刮目相看' }
+        ]},
+    bestie: { name:'闺蜜小美', role:'互助闺蜜', emoji:'👧', color:'#FF69B4',
+        interactions: [
+            { text:'一起逛街', effects:{beauty:2,mood:10}, favor:5, msg:'买到了好看的衣服！' },
+            { text:'互相练习才艺', effects:{art:4}, favor:6, msg:'小美的钢琴弹得真好' },
+            { text:'分享八卦情报', effects:{charm:2,knowledge:1}, favor:4, msg:'掌握了不少豪门内幕' }
+        ]},
+    rival: { name:'竞争对手·白莲', role:'对手·亦敌亦友', emoji:'🦊', color:'#DC143C',
+        interactions: [
+            { text:'正面交锋比拼', effects:{charm:4,mood:-5}, favor:3, req:()=>gameData.charm>35, msg:'你没有输给她！' },
+            { text:'假装示好套话', effects:{knowledge:3}, favor:-2, msg:'套到了一些有用信息' },
+            { text:'化敌为友合作', effects:{charm:3,art:2}, favor:10, req:()=>gameData.charm>50&&gameData.npcFavor.rival>20, msg:'你们达成了微妙的同盟' }
+        ]}
+};
+
+// ==================== 活动系统(三大分类：学习/打工/休息) ====================
+let currentTab = 'study';
+const activities = {
+    study: [
+        { id:'study', name:'礼仪课', icon:'fas fa-graduation-cap', cost:'20体力 3000元' },
+        { id:'read', name:'读书充电', icon:'fas fa-book-reader', cost:'15体力 1000元' },
+        { id:'perform', name:'才艺表演', icon:'fas fa-music', cost:'20体力 2000元' },
+        { id:'spa', name:'美容SPA', icon:'fas fa-spa', cost:'25体力 8000元' },
+        { id:'gym', name:'健身塑形', icon:'fas fa-running', cost:'35体力' },
+        { id:'painting', name:'学画画', icon:'fas fa-palette', cost:'15体力 2000元' },
+        { id:'dance', name:'舞蹈课', icon:'fas fa-shoe-prints', cost:'20体力 3000元' },
+        { id:'wine', name:'品酒课', icon:'fas fa-wine-glass-alt', cost:'10体力 5000元' },
+    ],
+    work: [
+        { id:'conveni', name:'便利店打工', icon:'fas fa-store', cost:'20体力' },
+        { id:'tutor', name:'家教辅导', icon:'fas fa-chalkboard-teacher', cost:'25体力' },
+        { id:'model', name:'模特兼职', icon:'fas fa-camera-retro', cost:'30体力' },
+        { id:'livestream', name:'直播带货', icon:'fas fa-video', cost:'20体力' },
+        { id:'waiter', name:'高级餐厅服务员', icon:'fas fa-utensils', cost:'25体力' },
+        { id:'translator', name:'翻译兼职', icon:'fas fa-language', cost:'20体力' },
+        { id:'florist', name:'花店帮工', icon:'fas fa-seedling', cost:'15体力' },
+        { id:'pianist', name:'酒吧驻唱', icon:'fas fa-microphone', cost:'20体力' },
+    ],
+    rest: [
+        { id:'rest', name:'躺平摸鱼', icon:'fas fa-bed', cost:'0体力' },
+        { id:'social', name:'豪门下午茶', icon:'fas fa-users', cost:'15体力 5000元' },
+        { id:'travel', name:'短途旅行', icon:'fas fa-plane', cost:'10体力 6000元' },
+        { id:'movie', name:'看电影', icon:'fas fa-film', cost:'5体力 500元' },
+        { id:'hotspring', name:'泡温泉', icon:'fas fa-hot-tub', cost:'10体力 4000元' },
+        { id:'shopping', name:'逛街购物', icon:'fas fa-shopping-bag', cost:'15体力 3000元' },
+    ]
+};
+
+const activityEffects = {
+    study: { knowledge:{min:8,max:12}, energy:-20, money:-3000, charm:{chance:30,value:3}, beauty:{chance:20,value:3}, moodChange:-5, message:"学习了如何用刀叉吃披萨！" },
+    social: { charm:{min:5,max:10}, energy:-15, money:-5000, beauty:{chance:40,value:3}, moodChange:5, message:"学习了优雅翻白眼技巧！" },
+    rest: { recoverEnergy:{min:30,max:40}, clue:{chance:25}, beauty:{chance:15,value:2}, moodChange:15, message:"躺平真舒服！" },
+    spa: { beauty:{min:5,max:8}, energy:-25, money:-8000, moodChange:10, message:"做完SPA皮肤水嫩嫩的！" },
+    read: { knowledge:{min:5,max:8}, energy:-15, money:-1000, art:{chance:40,value:3}, moodChange:-3, message:"读书使人明智！" },
+    gym: { beauty:{min:3,max:5}, energy:-35, recoverEnergy:{min:5,max:10}, moodChange:-8, message:"健身完虽然累但感觉棒棒的！" },
+    perform: { art:{min:6,max:10}, energy:-20, money:-2000, charm:{chance:50,value:4}, moodChange:8, message:"才艺表演获得掌声！" },
+    painting: { art:{min:5,max:9}, energy:-15, money:-2000, beauty:{chance:25,value:2}, moodChange:5, message:"画了一幅抽象画，管家说像毕加索！" },
+    dance: { charm:{min:4,max:7}, beauty:{min:2,max:4}, energy:-20, money:-3000, moodChange:3, message:"舞姿越来越优雅了！" },
+    wine: { knowledge:{min:3,max:6}, charm:{min:3,max:5}, energy:-10, money:-5000, moodChange:8, message:"学会了品鉴82年拉菲和82年雪碧的区别！" },
+    conveni: { earnMoney:{min:800,max:1200}, energy:-20, moodChange:-5, message:"便利店打工，简单但稳定！" },
+    tutor: { earnMoney:{min:2000,max:3000}, energy:-25, knowledge:{chance:30,value:2}, moodChange:-3, message:"教小朋友写作业，顺便复习了知识！", req:()=>gameData.knowledge>40 },
+    model: { earnMoney:{min:3000,max:5000}, energy:-30, beauty:{chance:40,value:2}, charm:{chance:30,value:2}, moodChange:5, message:"走秀赚钱两不误！", req:()=>gameData.beauty>50 },
+    livestream: { earnMoney:{min:1000,max:8000}, energy:-20, charm:{chance:50,value:3}, moodChange:3, message:"直播带货，收入看运气！", req:()=>gameData.charm>40 },
+    waiter: { earnMoney:{min:1500,max:2500}, energy:-25, charm:{min:1,max:3}, moodChange:-3, message:"在高级餐厅学到了不少礼仪！" },
+    translator: { earnMoney:{min:2500,max:4000}, energy:-20, knowledge:{min:2,max:4}, moodChange:-2, message:"翻译工作让你的外语突飞猛进！", req:()=>gameData.knowledge>50 },
+    florist: { earnMoney:{min:600,max:1000}, energy:-15, art:{min:2,max:4}, beauty:{chance:20,value:2}, moodChange:8, message:"被花香包围，心情超好！" },
+    pianist: { earnMoney:{min:1500,max:3500}, energy:-20, art:{min:2,max:5}, charm:{chance:40,value:3}, moodChange:5, message:"台下掌声不断！", req:()=>gameData.art>35 },
+    travel: { recoverEnergy:{min:15,max:25}, energy:-10, money:-6000, moodChange:20, knowledge:{chance:40,value:3}, art:{chance:30,value:2}, message:"旅行让你开阔了眼界！" },
+    movie: { energy:-5, money:-500, moodChange:12, art:{chance:30,value:2}, message:"看了一部好电影，感触颇深！" },
+    hotspring: { recoverEnergy:{min:20,max:30}, energy:-10, money:-4000, beauty:{min:2,max:4}, moodChange:15, message:"泡完温泉皮肤滑溜溜的！" },
+    shopping: { energy:-15, money:-3000, beauty:{min:2,max:4}, charm:{chance:30,value:2}, moodChange:10, message:"买到了好看的衣服，心情美美的！" },
+};
+
+const activityDetails = {
+    study:{name:"沙雕礼仪课",desc:"学习优雅吃牛排不掉渣",cost:"20体力 3000元",gain:"+学识 +气质(概率)"},
+    social:{name:"豪门下午茶",desc:"和塑料姐妹学假笑",cost:"15体力 5000元",gain:"+气质 +颜值(概率)"},
+    rest:{name:"躺平摸鱼",desc:"追剧吃零食发现线索",cost:"0体力",gain:"+心情 +体力 +线索(概率)"},
+    spa:{name:"美容SPA",desc:"高端美容护理焕新颜",cost:"25体力 8000元",gain:"+颜值 +心情"},
+    read:{name:"读书充电",desc:"知识就是力量",cost:"15体力 1000元",gain:"+学识 +艺术(概率)"},
+    gym:{name:"健身塑形",desc:"马甲线练起来",cost:"35体力",gain:"+颜值 +体力"},
+    perform:{name:"才艺表演",desc:"展示你的艺术天赋",cost:"20体力 2000元",gain:"+艺术 +气质(概率)"},
+    painting:{name:"学画画",desc:"用画笔描绘名媛生活",cost:"15体力 2000元",gain:"+艺术 +颜值(概率)"},
+    dance:{name:"舞蹈课",desc:"学习华尔兹和拉丁舞",cost:"20体力 3000元",gain:"+气质 +颜值"},
+    wine:{name:"品酒课",desc:"学习红酒鉴赏",cost:"10体力 5000元",gain:"+学识 +气质 +心情"},
+    conveni:{name:"便利店打工",desc:"简单稳定的收入来源",cost:"20体力",gain:"+800~1200元"},
+    tutor:{name:"家教辅导",desc:"需学识>40，教小朋友写作业",cost:"25体力",gain:"+2000~3000元 +学识(概率)"},
+    model:{name:"模特兼职",desc:"需颜值>50，走秀赚外快",cost:"30体力",gain:"+3000~5000元 +颜值(概率)"},
+    livestream:{name:"直播带货",desc:"需气质>40，收入浮动大",cost:"20体力",gain:"+1000~8000元 +气质(概率)"},
+    waiter:{name:"高级餐厅服务员",desc:"在米其林餐厅端盘子",cost:"25体力",gain:"+1500~2500元 +气质"},
+    translator:{name:"翻译兼职",desc:"需学识>50，笔译口译都接",cost:"20体力",gain:"+2500~4000元 +学识"},
+    florist:{name:"花店帮工",desc:"在花香中工作",cost:"15体力",gain:"+600~1000元 +艺术 +心情"},
+    pianist:{name:"酒吧驻唱",desc:"需艺术>35，用音乐征服观众",cost:"20体力",gain:"+1500~3500元 +艺术 +气质(概率)"},
+    travel:{name:"短途旅行",desc:"去周边城市散散心",cost:"10体力 6000元",gain:"+心情 +体力 +学识(概率)"},
+    movie:{name:"看电影",desc:"看一部好电影放松心情",cost:"5体力 500元",gain:"+心情 +艺术(概率)"},
+    hotspring:{name:"泡温泉",desc:"享受温泉SPA",cost:"10体力 4000元",gain:"+体力 +颜值 +心情"},
+    shopping:{name:"逛街购物",desc:"买买买治愈一切",cost:"15体力 3000元",gain:"+颜值 +气质(概率) +心情"},
+};
+// ==================== 商店物品 ====================
+const shopItems = {
+    toner:{name:"神仙水(小样)",cost:5000,icon:"fas fa-wine-bottle",desc:"5ml但颜值+5气质+2",effect:{beauty:5,charm:2},rarity:"normal"},
+    book:{name:"《5分钟学会装X》",cost:3000,icon:"fas fa-book",desc:"速成装X指南",effect:{knowledge:8,charm:5},rarity:"normal"},
+    piano:{name:"钢琴体验课",cost:4000,icon:"fas fa-music",desc:"学弹小星星",effect:{art:10,charm:3},rarity:"rare"},
+    food:{name:"全家桶套餐",cost:1000,icon:"fas fa-hamburger",desc:"恢复50体力但会胖",effect:{energy:50,beauty:-3,mood:10},rarity:"normal"},
+    yoga:{name:"瑜伽私教课",cost:6000,icon:"fas fa-pray",desc:"身心合一",effect:{beauty:3,charm:5},rarity:"rare"},
+    fakeBag:{name:"名牌包包(A货)",cost:8000,icon:"fas fa-shopping-bag",desc:"气质+8但有翻车风险",effect:{charm:8},rarity:"legendary",risk:true},
+    filter:{name:"网红滤镜APP",cost:2000,icon:"fas fa-camera",desc:"虚假的美丽",effect:{beauty:4},rarity:"normal"},
+    drink:{name:"能量饮料",cost:500,icon:"fas fa-bolt",desc:"满血复活",effect:{energy:30,mood:5},rarity:"normal"}
+};
+
+// ==================== 随机事件库(扩充版) ====================
+const events = [
+    {title:"沙雕礼仪课",text:"礼仪老师教你优雅喝汤，你一不小心把汤勺甩到老师脸上。",options:[
+        {text:"尴尬道歉帮老师擦脸",effects:{charm:3},message:"老师被你的真诚感动"},
+        {text:"假装没发生继续喝汤",effects:{charm:-5,beauty:-2},message:"老师觉得你没救了"},
+        {text:"幽默说'这是新型洗脸法'",effects:{charm:5,beauty:3},requirement:()=>gameData.charm>30,message:"老师被你的幽默折服"}
+    ]},
+    {title:"搬砖打工奇遇",text:"在仓库搬砖，发现一个可疑的箱子。",options:[
+        {text:"打开看看",effects:{money:2000},message:"发现过期零食卖了2000元"},
+        {text:"报告主管",effects:{charm:5},message:"主管欣赏你的诚实"},
+        {text:"假装没看见",effects:{energy:10},message:"体力恢复了10点"}
+    ]},
+    {title:"豪门下午茶",text:"塑料姐妹花问你'这件香奈儿是去年的款吧？'",options:[
+        {text:"老实承认不懂时尚",effects:{charm:-3},message:"姐妹们嘲笑你"},
+        {text:"故作深沉'经典永不过时'",effects:{charm:5,beauty:2},message:"成功装X"},
+        {text:"反击'你的爱马仕是假的吧'",effects:{charm:-10},requirement:()=>gameData.knowledge>50,message:"引发撕X大战"}
+    ]},
+    {title:"躺平摸鱼的惊喜",text:"追剧时发现沙发缝里有张泛黄照片。",options:[
+        {text:"当垃圾扔掉",effects:{},message:"什么都没发生"},
+        {text:"仔细看看",effects:{clue:1},message:"找到线索2：褪色自拍！"},
+        {text:"发朋友圈",effects:{charm:-5},message:"被管家骂了一顿"}
+    ]},
+    {title:"偶遇高富帅",text:"咖啡店里帅气男生请你喝咖啡。",options:[
+        {text:"接受并道谢",effects:{charm:3,beauty:2,mood:10},message:"礼貌回应，心情也变好了"},
+        {text:"拒绝并AA制",effects:{charm:5},message:"展现独立气质"},
+        {text:"大喊'非礼啊！'",effects:{charm:-10,mood:-15},message:"被当成神经病"}
+    ]},
+    {title:"网红直播翻车",text:"你被拉去做直播嘉宾，结果镜头怼脸拍。",options:[
+        {text:"淡定微笑展示气质",effects:{beauty:3,charm:5},requirement:()=>gameData.beauty>40,message:"网友疯狂刷'好美'"},
+        {text:"紧张到说错话",effects:{charm:-5,mood:-10},message:"成为表情包素材"},
+        {text:"机智转移话题",effects:{knowledge:3,charm:3},message:"展现高情商"}
+    ]},
+    {title:"闺蜜背刺",text:"你发现'好闺蜜'在背后说你坏话。",options:[
+        {text:"当面对质",effects:{charm:-3,mood:-10},message:"撕破脸了但心里痛快"},
+        {text:"优雅地疏远",effects:{charm:5,mood:-5},message:"高情商处理"},
+        {text:"以牙还牙散播她的黑料",effects:{charm:-8},message:"两败俱伤"}
+    ]},
+    {title:"神秘包裹",text:"收到一个没有寄件人的包裹，里面是一件华丽的旗袍。",options:[
+        {text:"穿上试试",effects:{beauty:5,charm:3,mood:10},message:"完美合身！气质飙升"},
+        {text:"交给管家检查",effects:{charm:2},message:"管家说是爷爷留给你的"},
+        {text:"退回去太可疑了",effects:{},message:"谨慎但错过了好东西"}
+    ]},
+    {title:"名媛考试",text:"管家突然出题考你红酒知识。",options:[
+        {text:"胡说八道蒙一个",effects:{charm:-3,mood:-5},message:"管家摇头叹气"},
+        {text:"认真回答",effects:{knowledge:5,charm:3},requirement:()=>gameData.knowledge>40,message:"管家露出欣慰笑容"},
+        {text:"反问管家问题",effects:{charm:2,knowledge:2},message:"管家觉得你有进步"}
+    ]},
+    {title:"管家特训",text:"管家决定对你进行突击礼仪特训。",options:[
+        {text:"认真学习",effects:{charm:8,energy:-15,mood:-10},message:"累但收获满满"},
+        {text:"偷偷摸鱼",effects:{mood:5},message:"被发现了但管家没说什么"},
+        {text:"主动加练",effects:{charm:12,energy:-25,beauty:2},requirement:()=>gameData.energy>50,message:"管家感动落泪"}
+    ]},
+    {title:"相亲大会",text:"被安排参加豪门相亲会，各路公子哥齐聚。",options:[
+        {text:"优雅社交",effects:{charm:5,beauty:3,mood:5},requirement:()=>gameData.charm>35,message:"成为全场焦点"},
+        {text:"躲在角落吃自助",effects:{energy:10,mood:5,charm:-3},message:"至少吃得很开心"},
+        {text:"假装接电话溜走",effects:{mood:10},message:"自由的感觉真好"}
+    ]},
+    {title:"时装走秀",text:"被邀请参加慈善时装秀当模特。",options:[
+        {text:"自信走台步",effects:{beauty:5,charm:5,art:3},requirement:()=>gameData.beauty>45,message:"惊艳全场！"},
+        {text:"紧张到摔跤",effects:{beauty:-3,charm:-5,mood:-15},message:"社死现场..."},
+        {text:"临场发挥把摔跤变成谢幕",effects:{charm:8,art:5},requirement:()=>gameData.art>30,message:"化尴尬为艺术！"}
+    ]},
+    {title:"路边算命先生",text:"一个神秘老头拦住你说：'姑娘，你面相不凡啊！'",options:[
+        {text:"好奇听他说",effects:{knowledge:3,mood:5},message:"老头说你有贵人相，心情不错"},
+        {text:"给他100块算一卦",effects:{money:-100,mood:8,charm:2},message:"他说你三个月内有大运！"},
+        {text:"无视走开",effects:{},message:"也许错过了什么，也许什么都没有"}
+    ]},
+    {title:"厨房大冒险",text:"你决定自己做一顿饭给管家尝尝。",options:[
+        {text:"做一碗泡面",effects:{mood:5,charm:-2},message:"管家：'小姐，这是...泡面？'"},
+        {text:"认真做一道菜",effects:{charm:5,knowledge:3,energy:-10},message:"虽然卖相一般但味道还行！"},
+        {text:"叫外卖假装自己做的",effects:{charm:-5},message:"被管家一眼识破"}
+    ]},
+    {title:"深夜书房",text:"半夜睡不着，你溜进爷爷的书房。",options:[
+        {text:"翻看爷爷的日记",effects:{knowledge:5,clue:1},message:"发现了爷爷年轻时的秘密！"},
+        {text:"看看书架上的书",effects:{knowledge:4,art:2},message:"发现了几本珍贵的绝版书"},
+        {text:"赶紧回去睡觉",effects:{energy:5},message:"还是睡觉重要"}
+    ]},
+    {title:"快递小哥的告白",text:"送快递的小哥突然递给你一封情书。",options:[
+        {text:"礼貌拒绝",effects:{charm:3},message:"小哥虽然失落但尊重你的选择"},
+        {text:"收下情书看看写了啥",effects:{mood:8,art:2},message:"文笔还不错，有点感动"},
+        {text:"把情书给管家看",effects:{charm:-3,mood:-5},message:"管家说你不够成熟"}
+    ]},
+    {title:"雨天邂逅",text:"下雨没带伞，一辆豪车停在你面前。",options:[
+        {text:"上车",effects:{charm:3,mood:5,beauty:2},message:"车主是个优雅的中年女士，聊了很多人生经验"},
+        {text:"说谢谢但自己淋雨走",effects:{charm:5,energy:-10,beauty:-2},message:"独立但感冒了"},
+        {text:"掏出手机叫网约车",effects:{money:-50},message:"现代人的解决方案"}
+    ]},
+    {title:"宠物店奇遇",text:"路过宠物店，一只布偶猫一直盯着你看。",options:[
+        {text:"买下来！",effects:{money:-5000,mood:20},message:"有了一只可爱的猫咪！心情大好"},
+        {text:"拍照发朋友圈",effects:{charm:2,mood:5},message:"获得了很多点赞"},
+        {text:"逗它玩一会儿就走",effects:{mood:8},message:"短暂的快乐也是快乐"}
+    ]},
+    {title:"健身房尴尬",text:"在健身房做瑜伽，裤子突然裂了。",options:[
+        {text:"淡定用外套围住",effects:{charm:5},message:"危机处理能力满分"},
+        {text:"尖叫跑出去",effects:{charm:-5,mood:-10},message:"社死了..."},
+        {text:"大方自嘲化解尴尬",effects:{charm:8,mood:5},requirement:()=>gameData.charm>40,message:"全场被你的幽默征服"}
+    ]},
+    {title:"古董店发现",text:"逛街时走进一家古董店，老板说有样东西和你有缘。",options:[
+        {text:"花3000买下那个玉镯",effects:{money:-3000,beauty:5,charm:3},message:"戴上后气质提升了不少"},
+        {text:"砍价到1500",effects:{money:-1500,beauty:3,charm:5},requirement:()=>gameData.charm>35,message:"老板佩服你的谈判能力"},
+        {text:"只看不买",effects:{knowledge:2},message:"长了见识但没花钱"}
+    ]},
+    {title:"电梯偶遇CEO",text:"在大厦电梯里遇到一位气场强大的女CEO。",options:[
+        {text:"主动打招呼自我介绍",effects:{charm:5,knowledge:3},requirement:()=>gameData.charm>45,message:"她给了你一张名片！"},
+        {text:"默默站在角落",effects:{},message:"错过了一次社交机会"},
+        {text:"夸她的包包好看",effects:{charm:3,beauty:2},message:"她笑了笑，聊了几句时尚"}
+    ]},
+    {title:"街头艺人",text:"路过一个弹吉他的街头艺人，他邀请你合唱。",options:[
+        {text:"大胆上去唱一首",effects:{art:5,charm:3,mood:10},message:"路人纷纷鼓掌！"},
+        {text:"害羞拒绝",effects:{mood:-3},message:"有点遗憾"},
+        {text:"给他打赏100块",effects:{money:-100,mood:5,charm:2},message:"艺人感谢你的支持"}
+    ]},
+    {title:"社交媒体风波",text:"你发的一条朋友圈被截图传到了八卦群。",options:[
+        {text:"删帖装作没事",effects:{charm:-2},message:"但截图已经传开了"},
+        {text:"正面回应澄清",effects:{charm:5,knowledge:2},requirement:()=>gameData.charm>40,message:"你的回应获得了好评"},
+        {text:"发更劲爆的内容转移注意力",effects:{charm:-5,beauty:3},message:"虽然转移了注意力但风险很大"}
+    ]},
+    {title:"钢琴调音师",text:"家里来了个帅气的钢琴调音师。",options:[
+        {text:"请他教你弹一曲",effects:{art:5,mood:8},message:"学会了一首简单的曲子"},
+        {text:"在旁边安静看书",effects:{knowledge:3,mood:3},message:"安静的午后很惬意"},
+        {text:"给他泡杯茶聊聊天",effects:{charm:3,knowledge:2},message:"了解了很多音乐知识"}
+    ]},
+    {title:"跳蚤市场",text:"周末的跳蚤市场，你发现了一幅画。",options:[
+        {text:"花500买下来",effects:{money:-500,art:5},message:"回家一查居然是名家习作！"},
+        {text:"和摊主砍价",effects:{charm:3,money:-200,art:3},requirement:()=>gameData.charm>30,message:"200块拿下，赚到了"},
+        {text:"拍照记录就好",effects:{art:2},message:"用眼睛收藏也不错"}
+    ]},
+    {title:"误入贵妇聚会",text:"你误打误撞进了一个贵妇下午茶聚会。",options:[
+        {text:"假装是受邀嘉宾",effects:{charm:5,beauty:3,knowledge:3},requirement:()=>gameData.beauty>45&&gameData.charm>40,message:"居然没人怀疑！学到了很多"},
+        {text:"老实说走错了",effects:{charm:2},message:"贵妇们觉得你很可爱"},
+        {text:"趁没人注意溜走",effects:{mood:-3},message:"虚惊一场"}
+    ]},
+    {title:"暴雨停电夜",text:"暴风雨导致停电，整栋别墅漆黑一片。",options:[
+        {text:"点蜡烛看书",effects:{knowledge:4,art:2,mood:5},message:"烛光下的阅读别有一番风味"},
+        {text:"和管家讲鬼故事",effects:{charm:3,mood:8},message:"管家被你吓到了哈哈"},
+        {text:"早点睡觉",effects:{energy:15},message:"睡了个好觉，体力恢复不少"}
+    ]}
+];
+
+// ==================== 季节事件 ====================
+const seasonEvents = [
+    { season:0, title:'🌸 樱花祭', text:'春天到了，豪门举办樱花祭赏花会。这是提升艺术修养和气质的好机会！', options:[
+        {text:'参加插花比赛',effects:{art:8,charm:5,mood:10},message:'你的插花作品获得好评！'},
+        {text:'穿和服拍照',effects:{beauty:6,charm:4,mood:8},message:'和服照片美翻了！'},
+        {text:'品茶论道',effects:{knowledge:5,charm:6},message:'茶道让你心境平和'}
+    ]},
+    { season:1, title:'🏖️ 海滩派对', text:'夏日海滩派对！各路名媛齐聚，是展示颜值和社交的绝佳机会！', options:[
+        {text:'泳装走秀',effects:{beauty:8,charm:5,mood:8},req:()=>gameData.beauty>40,message:'你的身材引来阵阵惊叹！'},
+        {text:'沙滩排球',effects:{beauty:4,energy:-10,mood:12},message:'运动让你活力四射！'},
+        {text:'调酒社交',effects:{charm:8,knowledge:3,mood:5},message:'你的鸡尾酒成为全场焦点'}
+    ]},
+    { season:2, title:'👗 秋季时装周', text:'时装周来了！这是对你综合素质的全面考验！', options:[
+        {text:'参加走秀',effects:{beauty:6,charm:6,art:4},req:()=>gameData.beauty>50&&gameData.charm>40,message:'T台上你光芒四射！'},
+        {text:'担任评委助理',effects:{knowledge:6,art:5,charm:3},message:'学到了很多时尚知识'},
+        {text:'后台采访报道',effects:{knowledge:5,charm:4,money:3000},message:'你的报道获得好评'}
+    ]},
+    { season:3, title:'🎄 圣诞舞会', text:'年末圣诞舞会，所有NPC都会出席。好感度将影响你的最终结局！', options:[
+        {text:'与富二代共舞',effects:{charm:6,beauty:4,mood:10},favorChange:{prince:15},message:'他邀请你跳了一支华尔兹'},
+        {text:'帮管家张罗',effects:{charm:5,knowledge:3},favorChange:{butler:12},message:'管家感动得老泪纵横'},
+        {text:'和闺蜜合唱',effects:{art:6,charm:4,mood:8},favorChange:{bestie:10},message:'你们的合唱惊艳全场'}
+    ]}
+];
+// ==================== 多结局系统 ====================
+const endings = [
+    { id:'perfect', title:'完美名媛', icon:'👑', check:()=>gameData.beauty>=80&&gameData.charm>=80&&gameData.knowledge>=70&&gameData.art>=60&&gameData.npcFavor.prince>=50,
+      desc:'你以完美的姿态征服了所有人。在豪门盛宴上，你不仅通过了所有考验，还赢得了真爱。船王的遗产归你所有，但你更珍惜的是这一年的成长。你成为了真正的名媛——不是因为财富，而是因为内在的光芒。' },
+    { id:'independent', title:'独立女性', icon:'💼', check:()=>gameData.knowledge>=80&&gameData.art>=70&&(gameData.beauty<70||gameData.npcFavor.prince<30),
+      desc:'你选择了一条不同的路。凭借过人的学识和艺术修养，你创办了自己的文化公司。虽然没有继承遗产，但你用实力证明了自己。管家老王成了你的首席顾问，你们一起把公司做得风生水起。' },
+    { id:'socialite', title:'豪门少奶奶', icon:'💍', check:()=>gameData.beauty>=70&&gameData.charm>=70&&gameData.npcFavor.prince>=60,
+      desc:'富二代少爷在盛宴上当众求婚！你的颜值和气质征服了整个豪门。虽然有人说你是"嫁入豪门"，但你知道，这是你努力的结果。婚后你成为了社交圈的女王。' },
+    { id:'influencer', title:'网红女王', icon:'📱', check:()=>gameData.beauty>=70&&gameData.charm<50&&gameData.knowledge<50,
+      desc:'你的颜值在网上爆红！虽然没能通过豪门考验，但你成了拥有千万粉丝的超级网红。直播带货年入过亿，谁说这不是另一种成功？管家老王成了你的经纪人。' },
+    { id:'normal', title:'回归平凡', icon:'🏠', check:()=>true,
+      desc:'一年的豪门生活像一场梦。虽然没能达到继承遗产的标准，但这段经历让你成长了很多。你回到了普通生活，但心中多了一份从容和自信。也许，平凡才是最真实的幸福。' }
+];
+
+// ==================== 剧情节点(加密加量版) ====================
+const storyNodes = [
+    // 早期剧情(1-10周)
+    {id:'week2',condition:()=>gameData.week>=2,title:'管家的第一课',icon:'fas fa-chalkboard',desc:'管家老王严肃地看着你："小姐，从今天起，您不能再用手抓饭了。"你默默放下了鸡腿。'},
+    {id:'week4',condition:()=>gameData.week>=4,title:'第一次出丑',icon:'fas fa-face-flushed',desc:'参加家族聚餐，你把芥末当牛油果酱吃了一大口。眼泪鼻涕齐飞，全场静默三秒后爆笑。'},
+    {id:'beauty30',condition:()=>gameData.beauty>=35,title:'初见成效',icon:'fas fa-star',desc:'照镜子时发现自己好像变好看了一点点？管家说："小姐，至少不会吓到路人了。"'},
+    {id:'money20k',condition:()=>gameData.money>=20000,title:'第一桶金',icon:'fas fa-coins',desc:'存款突破2万！你激动地想去庆祝，管家说："小姐，这在豪门连一顿饭钱都不够。"'},
+    // 中前期(10-20周)
+    {id:'week8',condition:()=>gameData.week>=8,title:'神秘来信',icon:'fas fa-envelope',desc:'收到一封没有署名的信："你不属于这里，趁早离开。"是谁在威胁你？'},
+    {id:'beauty50',condition:()=>gameData.beauty>=50,title:'颜值突破50',icon:'fas fa-sparkles',desc:'管家看到你的变化，欣慰地抹了抹眼泪："小姐，您终于学会用刀叉了！"'},
+    {id:'charm25',condition:()=>gameData.charm>=25,title:'第一次被夸',icon:'fas fa-heart',desc:'在下午茶上，有人说你"还挺有气质的"。虽然后面加了"比起以前"，但你还是很开心。'},
+    {id:'charm40',condition:()=>gameData.charm>=40,title:'管家教你喝红酒',icon:'fas fa-wine-glass-alt',desc:'管家拿出82年的拉菲："小姐，今天教你品酒。"你一口闷了，管家差点晕过去。'},
+    {id:'knowledge60',condition:()=>gameData.knowledge>=60,title:'破解爷爷的密码',icon:'fas fa-key',desc:'你终于看懂了爷爷日记里的摩斯密码，原来爷爷年轻时是个...程序员？！'},
+    {id:'art25',condition:()=>gameData.art>=25,title:'艺术启蒙',icon:'fas fa-paint-brush',desc:'你画的第一幅画被管家裱了起来。虽然他挂在了储物间，但这是认可！'},
+    {id:'art50',condition:()=>gameData.art>=50,title:'钢琴演奏惊艳全场',icon:'fas fa-music',desc:'你在家族聚会上弹了一曲《小星星》变奏曲，全场鸦雀无声...然后爆发出掌声！'},
+    // 中期(20-35周)
+    {id:'week15',condition:()=>gameData.week>=15,title:'爷爷的录像带',icon:'fas fa-film',desc:'在阁楼发现一盘录像带，里面是爷爷年轻时的影像。他对着镜头说："如果你看到这个，说明你已经开始改变了。"'},
+    {id:'week20',condition:()=>gameData.week>=20,title:'管家的秘密',icon:'fas fa-user-shield',desc:'你无意中发现管家老王的房间里有一张年轻时的照片——他居然是爷爷的大学同学！'},
+    {id:'halfYear',condition:()=>gameData.week>=26,title:'竞争对手出现',icon:'fas fa-user-secret',desc:'半年过去了，一个自称是你"双胞胎姐姐"的女人出现了！她也要争夺继承权！'},
+    {id:'beauty70',condition:()=>gameData.beauty>=70,title:'杂志邀约',icon:'fas fa-camera',desc:'一家时尚杂志邀请你拍封面！摄影师说你有超模潜质。管家在旁边偷偷抹眼泪。'},
+    {id:'charm60',condition:()=>gameData.charm>=60,title:'社交女王',icon:'fas fa-crown',desc:'你在名媛圈已经小有名气了。有人开始主动邀请你参加各种聚会。'},
+    {id:'knowledge80',condition:()=>gameData.knowledge>=80,title:'学霸觉醒',icon:'fas fa-graduation-cap',desc:'你的知识储备已经超过了大部分名媛。管家说："老爷泉下有知，一定很欣慰。"'},
+    {id:'allStat30',condition:()=>gameData.beauty>=30&&gameData.charm>=30&&gameData.knowledge>=30&&gameData.art>=30,title:'均衡发展',icon:'fas fa-balance-scale',desc:'各项属性都突破了30！管家说："小姐，您终于不是偏科生了。"'},
+    {id:'allStat50',condition:()=>gameData.beauty>=50&&gameData.charm>=50&&gameData.knowledge>=50&&gameData.art>=50,title:'全能名媛诞生',icon:'fas fa-gem',desc:'各项属性均已突破50！管家激动地说："老爷，您的孙女终于不是村姑了！"'},
+    // 后期(35-52周)
+    {id:'week35',condition:()=>gameData.week>=35,title:'真相浮出水面',icon:'fas fa-search',desc:'你发现那个"双胞胎姐姐"其实是远房表姐雇的演员！这场争夺战比你想象的复杂。'},
+    {id:'week40',condition:()=>gameData.week>=40,title:'最后的考验预告',icon:'fas fa-hourglass-half',desc:'管家郑重地说："小姐，距离盛宴只剩不到三个月了。接下来的每一天都很关键。"'},
+    {id:'week45',condition:()=>gameData.week>=45,title:'盛宴倒计时',icon:'fas fa-clock',desc:'请柬已经发出去了。整个豪门圈都在议论这场盛宴。你准备好了吗？'},
+    {id:'week50',condition:()=>gameData.week>=50,title:'最终准备',icon:'fas fa-star',desc:'管家帮你准备了一套华丽的礼服。他说："小姐，不管结果如何，这一年您的成长，老爷都看在眼里。"'},
+    {id:'banquet',condition:()=>gameData.beauty>=100,title:'豪门盛宴邀请',icon:'fas fa-crown',desc:'颜值达到100！你收到了鎏金请柬。'},
+    {id:'richGirl',condition:()=>gameData.money>=80000,title:'小富婆',icon:'fas fa-money-bill-wave',desc:'存款突破8万！你终于可以在豪门聚会上不用偷偷看价格了。'},
+    {id:'puzzle',condition:()=>gameData.achievements.puzzle,title:'密室解谜完成',icon:'fas fa-unlock',desc:'你解开了爷爷的秘密，发现了真正的遗嘱副本！'},
+    {id:'princeFavor30',condition:()=>(gameData.npcFavor.prince||0)>=30,title:'暧昧的信号',icon:'fas fa-heart',desc:'富二代少爷最近总是"偶然"出现在你身边。管家意味深长地笑了。'},
+    {id:'princeFavor50',condition:()=>(gameData.npcFavor.prince||0)>=50,title:'月下告白',icon:'fas fa-moon',desc:'少爷在花园里对你说："不管你是不是继承人，我都......"后面的话被风吹散了。'},
+    {id:'butlerFavor30',condition:()=>(gameData.npcFavor.butler||0)>=30,title:'管家的认可',icon:'fas fa-handshake',desc:'管家第一次叫你"大小姐"而不是"小姐"。这个称呼的分量，你懂。'},
+];
+
+// ==================== 工具函数 ====================
+function randRange(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+function getSeason(){return Math.floor((gameData.week-1)/13)%4}
+function getMoodMultiplier(){if(gameData.mood>80)return 1.5;if(gameData.mood<30)return 0.7;return 1.0}
+function getActivityName(type){const d=activityDetails[type];return d?d.name:type}
+function getEffectsText(effects,withSign=false){
+    let text="";const map={beauty:'颜值',charm:'气质',knowledge:'学识',art:'艺术',energy:'体力',money:'资金',mood:'心情',clue:'线索'};
+    Object.keys(effects).forEach(key=>{if(map[key]){const v=effects[key];text+=`${map[key]}${withSign&&v>0?'+':''}${v} `}});
+    return text.trim();
+}
+function updateTitle(){const avg=(gameData.beauty+gameData.charm+gameData.knowledge+gameData.art)/4;let title=TITLES[0].name;for(const t of TITLES){if(avg>=t.min)title=t.name}gameData.title=title}
+
+// ==================== 樱花/Toast ====================
+function createSakura(){const c=document.getElementById('sakuraContainer');const p=['🌸','💮','✿','❀'];for(let i=0;i<12;i++){const s=document.createElement('div');s.className='sakura';s.textContent=p[Math.floor(Math.random()*p.length)];s.style.left=Math.random()*100+'%';s.style.animationDuration=(6+Math.random()*8)+'s';s.style.animationDelay=Math.random()*10+'s';s.style.fontSize=(0.8+Math.random()*0.8)+'rem';c.appendChild(s)}}
+function showToast(message,duration=2500){const c=document.getElementById('toastContainer');const t=document.createElement('div');t.className='toast';t.textContent=message;c.appendChild(t);setTimeout(()=>{t.classList.add('toast-out');setTimeout(()=>t.remove(),300)},duration)}
+
+// ==================== 雷达图 ====================
+function drawRadar(){
+    const canvas=document.getElementById('radarCanvas');if(!canvas)return;
+    const ctx=canvas.getContext('2d');const w=canvas.width,h=canvas.height;const cx=w/2,cy=h/2,r=65;
+    ctx.clearRect(0,0,w,h);
+    const labels=['颜值','气质','学识','艺术','心情'];
+    const values=[gameData.beauty,gameData.charm,gameData.knowledge,gameData.art,gameData.mood];
+    const n=labels.length;const angleStep=(Math.PI*2)/n;
+    for(let level=1;level<=4;level++){ctx.beginPath();const lr=r*level/4;for(let i=0;i<=n;i++){const angle=i*angleStep-Math.PI/2;const x=cx+lr*Math.cos(angle);const y=cy+lr*Math.sin(angle);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.closePath();ctx.strokeStyle='rgba(255,139,160,0.15)';ctx.stroke()}
+    for(let i=0;i<n;i++){const angle=i*angleStep-Math.PI/2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+r*Math.cos(angle),cy+r*Math.sin(angle));ctx.strokeStyle='rgba(255,139,160,0.2)';ctx.stroke()}
+    ctx.beginPath();for(let i=0;i<=n;i++){const idx=i%n;const angle=idx*angleStep-Math.PI/2;const val=Math.min(values[idx],100)/100;const x=cx+r*val*Math.cos(angle);const y=cy+r*val*Math.sin(angle);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.closePath();ctx.fillStyle='rgba(255,92,141,0.2)';ctx.fill();ctx.strokeStyle='#ff5c8d';ctx.lineWidth=2;ctx.stroke();
+    const colors=['#ff5c8d','#7c3aed','#3b82f6','#10b981','#ffcc00'];
+    for(let i=0;i<n;i++){const angle=i*angleStep-Math.PI/2;const val=Math.min(values[i],100)/100;const x=cx+r*val*Math.cos(angle);const y=cy+r*val*Math.sin(angle);ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fillStyle=colors[i];ctx.fill();const lx=cx+(r+15)*Math.cos(angle);const ly=cy+(r+15)*Math.sin(angle);ctx.fillStyle='#5a3d5c';ctx.font='bold 10px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(labels[i],lx,ly)}
+}
+// ==================== 成就检测 ====================
+function checkAchievements(){
+    const a=gameData.achievementList;
+    if(gameData.week>1)a.find(x=>x.id==='firstWeek').unlocked=true;
+    if(gameData.money>50000)a.find(x=>x.id==='rich').unlocked=true;
+    if(gameData.beauty>=50)a.find(x=>x.id==='beauty50').unlocked=true;
+    if(gameData.charm>=40)a.find(x=>x.id==='charm40').unlocked=true;
+    if(gameData.knowledge>=60)a.find(x=>x.id==='knowledge60').unlocked=true;
+    if(gameData.art>=50)a.find(x=>x.id==='art50').unlocked=true;
+    if(gameData.beauty>=50&&gameData.charm>=50&&gameData.knowledge>=50&&gameData.art>=50)a.find(x=>x.id==='allStat50').unlocked=true;
+    if(gameData.mood>=100)a.find(x=>x.id==='moodMaster').unlocked=true;
+    if(gameData.shopBuyCount>=5)a.find(x=>x.id==='shopaholic').unlocked=true;
+}
+
+// ==================== 切换活动标签 ====================
+function switchTab(tab){
+    currentTab=tab;
+    document.querySelectorAll('.activity-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelector(`.tab-${tab}`).classList.add('active');
+    renderActivityGrid();
+}
+
+// ==================== 渲染活动网格 ====================
+function renderActivityGrid(){
+    const grid=document.getElementById('activityGrid');grid.innerHTML='';
+    const list=activities[currentTab]||[];
+    list.forEach(act=>{
+        const btn=document.createElement('div');
+        const isWork=currentTab==='work';
+        const isRest=currentTab==='rest';
+        btn.className=`activity-btn${isWork?' work-btn':''}${isRest?' rest-btn':''}`;
+        const eff=activityEffects[act.id];
+        const locked=eff.req&&!eff.req();
+        if(locked)btn.style.opacity='0.5';
+        btn.innerHTML=`<div class="act-icon"><i class="${act.icon}"></i></div><div class="act-info"><div class="act-name">${act.name}</div><div class="act-cost">${act.cost}</div></div>`;
+        btn.addEventListener('click',()=>{
+            if(locked){showToast('条件不满足！'+activityDetails[act.id].desc);return}
+            openActivityModal(act.id);
+        });
+        grid.appendChild(btn);
+    });
+}
+
+// ==================== 渲染NPC列表 ====================
+function renderNPCList(){
+    const list=document.getElementById('npcList');list.innerHTML='';
+    if(gameData.socialUsedThisWeek){
+        document.getElementById('socialUsedMsg').style.display='block';
+    } else {
+        document.getElementById('socialUsedMsg').style.display='none';
+    }
+    Object.entries(npcs).forEach(([key,npc])=>{
+        const card=document.createElement('div');card.className='npc-card glass-card';
+        const favor=gameData.npcFavor[key]||0;
+        const favorColor=key==='rival'?'#DC143C':key==='prince'?'#4169E1':key==='bestie'?'#FF69B4':'#8B7355';
+        card.innerHTML=`<div class="npc-avatar" style="background:${npc.color}20">${npc.emoji}</div><div class="npc-info"><div class="npc-name">${npc.name}</div><div class="npc-role">${npc.role}</div><div class="npc-favor"><div class="favor-bar"><div class="favor-fill" style="width:${Math.min(favor,100)}%;background:${favorColor}"></div></div><div class="favor-text" style="color:${favorColor}">${favor}</div></div></div>`;
+        card.addEventListener('click',()=>{
+            if(gameData.socialUsedThisWeek){showToast('本周已互动过了~');return}
+            openNPCModal(key);
+        });
+        list.appendChild(card);
+    });
+}
+
+// ==================== 渲染商店 ====================
+function renderShop(){
+    const grid=document.getElementById('shopGrid');grid.innerHTML='';
+    Object.entries(shopItems).forEach(([key,item])=>{
+        const div=document.createElement('div');div.className=`shop-item glass-card rarity-${item.rarity}`;
+        let tag='';if(item.rarity==='rare')tag='<span class="rarity-tag rare">稀有</span>';if(item.rarity==='legendary')tag='<span class="rarity-tag legendary">传说</span>';
+        div.innerHTML=`${tag}<div class="item-icon"><i class="${item.icon}"></i></div><div class="item-name">${item.name}</div><div class="item-desc">${item.desc}</div><div class="item-cost">${item.cost}元</div><button class="buy-btn" data-item="${key}">购买</button>`;
+        grid.appendChild(div);
+    });
+    grid.querySelectorAll('.buy-btn').forEach(btn=>{btn.addEventListener('click',function(){buyItem(this.dataset.item)})});
+}
+
+// ==================== 渲染成就 ====================
+function renderAchievements(){
+    const grid=document.getElementById('achievementGrid');grid.innerHTML='';
+    gameData.achievementList.forEach(a=>{
+        const div=document.createElement('div');div.className=`achievement-badge ${a.unlocked?'unlocked':'locked'}`;
+        div.innerHTML=`<div class="achievement-icon">${a.unlocked?a.icon:'🔒'}</div><div class="achievement-name">${a.unlocked?a.name:'???'}</div>`;
+        div.title=a.unlocked?a.desc:'未解锁';grid.appendChild(div);
+    });
+}
+
+// ==================== 更新UI ====================
+function updateUI(){
+    if(gameData.gameEnded)return;
+    updateTitle();checkAchievements();gameData.season=getSeason();
+    const circumference=2*Math.PI*16;
+    document.getElementById('energyValue').textContent=gameData.energy;
+    document.getElementById('ringEnergy').style.strokeDashoffset=circumference*(1-gameData.energy/100);
+    document.getElementById('beautyValue').textContent=Math.min(gameData.beauty,100);
+    document.getElementById('ringBeauty').style.strokeDashoffset=circumference*(1-Math.min(gameData.beauty,100)/100);
+    const moneyK=gameData.money>=10000?(gameData.money/10000).toFixed(1)+'W':gameData.money>=1000?(gameData.money/1000).toFixed(0)+'K':gameData.money;
+    document.getElementById('moneyValue').textContent=moneyK;
+    document.getElementById('ringMoney').style.strokeDashoffset=circumference*(1-Math.min(gameData.money,100000)/100000);
+    document.getElementById('moodValue').textContent=gameData.mood;
+    document.getElementById('ringMood').style.strokeDashoffset=circumference*(1-gameData.mood/100);
+    document.getElementById('weekNumber').textContent=gameData.week;
+    document.getElementById('daysLeft').textContent=gameData.daysLeft;
+    document.getElementById('trustFund').textContent=gameData.trustFund;
+    document.getElementById('beautyBadge').textContent=Math.min(gameData.beauty,100);
+    document.getElementById('titleBadge').textContent=gameData.title;
+    document.getElementById('heroineNameStory').textContent=gameData.heroineName;
+    document.getElementById('heroineNameDisplay').textContent=gameData.heroineName;
+    const mult=getMoodMultiplier();const multEl=document.getElementById('moodMultiplier');
+    multEl.textContent=`×${mult.toFixed(1)}`;multEl.style.color=mult>1?'#4cd964':mult<1?'#ff3b30':'#ff5c8d';
+    const seasonEl=document.getElementById('seasonText');seasonEl.textContent=SEASONS[gameData.season];seasonEl.className='season-badge '+SEASON_CLASSES[gameData.season];
+    document.getElementById('beautyPercent').textContent=`${gameData.beauty}/100`;
+    document.getElementById('charmPercent').textContent=`${gameData.charm}/100`;
+    document.getElementById('knowledgePercent').textContent=`${gameData.knowledge}/100`;
+    document.getElementById('artPercent').textContent=`${gameData.art}/100`;
+    document.getElementById('beautyBar').style.width=`${Math.min(gameData.beauty,100)}%`;
+    document.getElementById('charmBar').style.width=`${Math.min(gameData.charm,100)}%`;
+    document.getElementById('knowledgeBar').style.width=`${Math.min(gameData.knowledge,100)}%`;
+    document.getElementById('artBar').style.width=`${Math.min(gameData.art,100)}%`;
+    // 线索
+    if(gameData.clues>=2){document.getElementById('clue2').classList.remove('clue-locked');document.getElementById('clue2').querySelector('.clue-desc').textContent="躺平摸鱼时在沙发缝发现，是爷爷和神秘女子的自拍"}
+    if(gameData.clues>=3&&gameData.knowledge>=60){document.getElementById('clue3').classList.remove('clue-locked');document.getElementById('clue3').querySelector('.clue-desc').textContent="在图书馆发现爷爷的日记，用摩斯密码写的"}
+    else if(gameData.clues>=3){document.getElementById('clue3').classList.remove('clue-locked');document.getElementById('clue3').querySelector('.clue-desc').textContent="在图书馆发现爷爷的日记，但你看不懂（需要学识>60）"}
+    if(gameData.clues>=3&&gameData.knowledge>=60&&!gameData.achievements.puzzle){document.getElementById('puzzleBtn').disabled=false;document.getElementById('puzzleBtn').textContent="解锁密室解谜剧情"}
+    else if(gameData.achievements.puzzle){document.getElementById('puzzleBtn').disabled=true;document.getElementById('puzzleBtn').textContent="已完成密室解谜"}
+    else{document.getElementById('puzzleBtn').disabled=true;document.getElementById('puzzleBtn').textContent=`还需${3-gameData.clues}个线索${gameData.clues>=3&&gameData.knowledge<60?'，学识需>60':''}`}
+    // 剧情检测（记录但不立即弹窗，等本周结果关闭后再弹）
+    storyNodes.forEach(node=>{if(node.condition()&&!gameData.achievements[node.id]){gameData.achievements[node.id]=true;const sl=document.getElementById('storyList');const div=document.createElement('div');div.className='story-item glass-card';div.innerHTML=`<div class="story-title"><i class="${node.icon}"></i> ${node.title}</div><div class="story-desc">${node.desc}</div>`;sl.appendChild(div);if(node.id==='banquet'){document.getElementById('totalWeeks').textContent=gameData.week;document.getElementById('banquetModal').style.display='flex'}if(node.id!=='banquet'&&node.id!=='puzzle'){if(!gameData._pendingStoryPopups)gameData._pendingStoryPopups=[];gameData._pendingStoryPopups.push(node);addStoryBadge()}}});
+    // 商店按钮
+    document.querySelectorAll('.buy-btn').forEach(btn=>{const item=btn.dataset.item;if(shopItems[item]&&gameData.money<shopItems[item].cost){btn.disabled=true;btn.textContent="钱不够"}else if(shopItems[item]){btn.disabled=false;btn.textContent="购买"}});
+    // 季节事件横幅
+    checkSeasonEvent();
+    // 活动网格(刷新锁定状态)
+    renderActivityGrid();
+    renderNPCList();
+    renderAchievements();
+    drawRadar();
+    // 检查结局
+    if(gameData.week>52)triggerEnding();
+}
+// ==================== 季节事件检测 ====================
+function checkSeasonEvent(){
+    const s=getSeason();const banner=document.getElementById('seasonEventBanner');
+    const weekInSeason=(gameData.week-1)%13;
+    if(weekInSeason===0&&gameData.week>1&&!gameData.seasonEventTriggered[s]){
+        const evt=seasonEvents.find(e=>e.season===s);if(!evt){banner.style.display='none';return}
+        banner.style.display='block';
+        const colors=['#e8f5e9','#fff3e0','#fbe9e7','#e3f2fd'];
+        banner.style.background=colors[s];
+        banner.innerHTML=`<div class="seb-title">${evt.title}</div><div class="seb-desc">点击参加季节特别活动！</div>`;
+        banner.onclick=()=>{triggerSeasonEvent(s);banner.style.display='none'};
+    } else if(gameData.seasonEventTriggered[s]||weekInSeason!==0){
+        banner.style.display='none';
+    }
+}
+
+function triggerSeasonEvent(season){
+    const evt=seasonEvents.find(e=>e.season===season);if(!evt)return;
+    gameData.seasonEventTriggered[season]=true;
+    document.getElementById('seasonEventTitle').textContent=evt.title;
+    document.getElementById('seasonEventText').textContent=evt.text;
+    const opts=document.getElementById('seasonEventOptions');opts.innerHTML='';
+    evt.options.forEach(opt=>{
+        const el=document.createElement('div');el.className='option';
+        const locked=opt.req&&!opt.req();
+        el.innerHTML=`<div>${opt.text}${locked?' (条件不足)':''}</div><div class="option-effect">${getEffectsText(opt.effects,true)}</div>`;
+        if(locked)el.style.opacity='0.5';
+        el.addEventListener('click',()=>{
+            if(locked){showToast('条件不满足！');return}
+            Object.keys(opt.effects).forEach(key=>{
+                if(['beauty','charm','knowledge','art'].includes(key))gameData[key]=Math.max(0,Math.min(100,gameData[key]+opt.effects[key]));
+                if(key==='money')gameData.money+=opt.effects[key];
+                if(key==='energy')gameData.energy=Math.max(0,Math.min(100,gameData.energy+opt.effects[key]));
+                if(key==='mood')gameData.mood=Math.max(0,Math.min(100,gameData.mood+opt.effects[key]));
+            });
+            if(opt.favorChange){Object.keys(opt.favorChange).forEach(k=>{gameData.npcFavor[k]=(gameData.npcFavor[k]||0)+opt.favorChange[k]})}
+            showToast(opt.message);document.getElementById('seasonEventModal').style.display='none';updateUI();
+        });
+        opts.appendChild(el);
+    });
+    document.getElementById('seasonEventModal').style.display='flex';
+}
+
+// ==================== NPC互动 ====================
+function openNPCModal(key){
+    const npc=npcs[key];if(!npc)return;
+    document.getElementById('npcModalTitle').textContent=`${npc.emoji} ${npc.name}`;
+    document.getElementById('npcModalText').textContent=`与${npc.name}互动，选择一个行动：`;
+    const opts=document.getElementById('npcModalOptions');opts.innerHTML='';
+    npc.interactions.forEach(inter=>{
+        const el=document.createElement('div');el.className='option';
+        const locked=inter.req&&!inter.req();
+        el.innerHTML=`<div>${inter.text}${locked?' (条件不足)':''}</div><div class="option-effect">${getEffectsText(inter.effects,true)} 好感+${inter.favor}</div>`;
+        if(locked)el.style.opacity='0.5';
+        el.addEventListener('click',()=>{
+            if(locked){showToast('条件不满足！');return}
+            Object.keys(inter.effects).forEach(k=>{
+                if(['beauty','charm','knowledge','art'].includes(k))gameData[k]=Math.max(0,Math.min(100,gameData[k]+inter.effects[k]));
+                if(k==='money')gameData.money+=inter.effects[k];
+                if(k==='energy')gameData.energy=Math.max(0,Math.min(100,gameData.energy+inter.effects[k]));
+                if(k==='mood')gameData.mood=Math.max(0,Math.min(100,gameData.mood+inter.effects[k]));
+            });
+            gameData.npcFavor[key]=(gameData.npcFavor[key]||0)+inter.favor;
+            gameData.socialUsedThisWeek=true;
+            showToast(inter.msg);document.getElementById('npcModal').style.display='none';updateUI();
+        });
+        opts.appendChild(el);
+    });
+    document.getElementById('npcModal').style.display='flex';
+}
+
+// ==================== 活动弹窗 ====================
+function openActivityModal(type){
+    const detail=activityDetails[type];if(!detail)return;
+    document.getElementById('activityModalTitle').textContent='活动确认';
+    document.getElementById('amName').textContent=detail.name;
+    document.getElementById('amDesc').textContent=detail.desc;
+    document.getElementById('amCost').textContent='消耗：'+detail.cost;
+    document.getElementById('amEffects').textContent='预期：'+detail.gain;
+    document.getElementById('activityModalInfo').style.display='block';
+    document.getElementById('activityModalResult').style.display='none';
+    document.getElementById('amStartBtn').style.display='block';
+    document.getElementById('amStartBtn').disabled=false;
+    document.getElementById('amStartBtn').textContent='开始活动';
+    document.getElementById('amStartBtn').onclick=function(){this.disabled=true;this.textContent='执行中...';gameData.selectedActivity=type;setTimeout(()=>processWeek(type),300)};
+    document.getElementById('activityModal').style.display='flex';
+}
+
+// ==================== 处理一周 ====================
+function processWeek(activityType){
+    const effects=activityEffects[activityType];
+    let resultText=`本周你选择了【${getActivityName(activityType)}】<br><br>`;
+    let resultEffectsHTML="";const moodMult=getMoodMultiplier();
+    const energyCost=typeof effects.energy==='number'?effects.energy:0;
+    if(gameData.energy+energyCost<0){document.getElementById('activityModal').style.display='none';showToast("体力不足！请休息恢复体力");return}
+    const moneyCost=typeof effects.money==='number'?effects.money:0;
+    if(moneyCost<0&&gameData.money+moneyCost<0){document.getElementById('activityModal').style.display='none';showToast("资金不足！去打工赚钱吧");return}
+    if(typeof effects.energy==='number'){gameData.energy+=effects.energy;gameData.energy=Math.max(0,Math.min(100,gameData.energy));resultEffectsHTML+=`<p>体力 <span class="${effects.energy>0?'value-up':'value-down'}">${effects.energy>0?'+':''}${effects.energy}</span></p>`}
+    if(effects.recoverEnergy){const val=randRange(effects.recoverEnergy.min,effects.recoverEnergy.max);gameData.energy=Math.min(100,gameData.energy+val);resultEffectsHTML+=`<p>体力 <span class="value-up">+${val}</span></p>`}
+    if(typeof effects.money==='number'){gameData.money+=effects.money;resultEffectsHTML+=`<p>资金 <span class="${effects.money>0?'value-up':'value-down'}">${effects.money>0?'+':''}${effects.money}</span></p>`}
+    if(effects.earnMoney){const val=randRange(effects.earnMoney.min,effects.earnMoney.max);gameData.money+=val;resultEffectsHTML+=`<p>资金 <span class="value-up">+${val}</span></p>`}
+    ['beauty','charm','knowledge','art'].forEach(attr=>{if(effects[attr]&&effects[attr].min!==undefined){let val=randRange(effects[attr].min,effects[attr].max);val=Math.round(val*moodMult);gameData[attr]=Math.min(100,Math.max(0,gameData[attr]+val));const names={beauty:'颜值',charm:'气质',knowledge:'学识',art:'艺术'};resultEffectsHTML+=`<p>${names[attr]} <span class="value-up">+${val}</span>${moodMult!==1?` (心情${moodMult>1?'加成':'减益'})`:''}</p>`}});
+    ['beauty','charm','art','knowledge'].forEach(attr=>{if(effects[attr]&&effects[attr].chance&&!effects[attr].min){if(Math.random()*100<effects[attr].chance){let val=Math.round(effects[attr].value*moodMult);gameData[attr]=Math.min(100,Math.max(0,gameData[attr]+val));const names={beauty:'颜值',charm:'气质',art:'艺术',knowledge:'学识'};resultEffectsHTML+=`<p>${names[attr]} <span class="value-up">+${val}</span> (额外)</p>`}}});
+    if(effects.moodChange){gameData.mood=Math.max(0,Math.min(100,gameData.mood+effects.moodChange));resultEffectsHTML+=`<p>心情 <span class="${effects.moodChange>0?'value-up':'value-down'}">${effects.moodChange>0?'+':''}${effects.moodChange}</span></p>`}
+    if(effects.clue&&effects.clue.chance){if(Math.random()*100<effects.clue.chance&&gameData.clues<3){gameData.clues++;resultEffectsHTML+=`<p style="color:#5ac8fa;font-weight:bold">✨ 发现新线索！(${gameData.clues}/3)</p>`}}
+    resultText+=effects.message||"活动完成了！";
+    // 季节加成
+    const season=getSeason();
+    if(season===1&&activityType==='gym'){gameData.beauty=Math.min(100,gameData.beauty+2);resultEffectsHTML+=`<p>🌞 夏季健身加成 颜值 <span class="value-up">+2</span></p>`}
+    else if(season===3&&activityType==='rest'){gameData.energy=Math.min(100,gameData.energy+10);resultEffectsHTML+=`<p>❄️ 冬季休息加成 体力 <span class="value-up">+10</span></p>`}
+    else if(season===0&&activityType==='social'){gameData.charm=Math.min(100,gameData.charm+2);resultEffectsHTML+=`<p>🌸 春季社交加成 气质 <span class="value-up">+2</span></p>`}
+    else if(season===2&&(activityType==='read'||activityType==='study')){gameData.knowledge=Math.min(100,gameData.knowledge+2);resultEffectsHTML+=`<p>🍂 秋季学习加成 学识 <span class="value-up">+2</span></p>`}
+    gameData.week++;gameData.daysLeft-=7;gameData.socialUsedThisWeek=false;
+    if((gameData.week-1)%4===0){const fundAmount=Math.min(50000,gameData.trustFund);gameData.trustFund-=fundAmount;gameData.money+=fundAmount;resultText+=`<br><br>月初到了，信托基金到账${fundAmount}元！`;resultEffectsHTML+=`<p>资金 <span class="value-up">+${fundAmount}</span> (信托)</p>`}
+    gameData.energy=Math.min(100,gameData.energy+10);resultEffectsHTML+=`<p>体力恢复 <span class="value-up">+10</span></p>`;
+    if((gameData.week-1)%13===0&&gameData.week>1)showToast(`🌿 季节变换：${SEASONS[getSeason()]}来了！`);
+    const resultHTML=`<p class="modal-text">${resultText}</p><div>${resultEffectsHTML}</div>`;
+    gameData.selectedActivity=null;
+    // 显示本周结果的函数（随机事件关闭后调用）
+    gameData._pendingWeekResult=function(){
+        document.getElementById('activityModalInfo').style.display='none';document.getElementById('amStartBtn').style.display='none';
+        document.getElementById('activityModalResult').style.display='block';document.getElementById('activityModalResult').innerHTML=resultHTML;
+        document.getElementById('activityModalTitle').textContent='本周成果';
+        updateUI();
+    };
+    // 随机事件在本周结果前触发
+    if(Math.random()*100<65){triggerRandomEvent()}
+    else{gameData._pendingWeekResult();gameData._pendingWeekResult=null}
+}
+// ==================== 随机事件 ====================
+function triggerRandomEvent(){
+    const event=events[Math.floor(Math.random()*events.length)];
+    document.getElementById('eventTitle').textContent=event.title;
+    document.getElementById('eventText').textContent=event.text;
+    const opts=document.getElementById('eventOptions');opts.innerHTML='';
+    event.options.forEach(option=>{
+        const el=document.createElement('div');el.className='option';
+        el.innerHTML=`<div>${option.text}</div>${option.effects?`<div class="option-effect">${getEffectsText(option.effects)}</div>`:''}`;
+        el.addEventListener('click',()=>{
+            if(option.requirement&&!option.requirement()){showToast("条件不满足！");return}
+            let msg=option.message||"选择完成！";
+            if(option.effects){Object.keys(option.effects).forEach(key=>{
+                if(['beauty','charm','knowledge','art'].includes(key))gameData[key]=Math.max(0,Math.min(100,gameData[key]+option.effects[key]));
+                if(key==='money')gameData.money+=option.effects[key];
+                if(key==='energy')gameData.energy=Math.max(0,Math.min(100,gameData.energy+option.effects[key]));
+                if(key==='mood')gameData.mood=Math.max(0,Math.min(100,gameData.mood+option.effects[key]));
+                if(key==='clue'&&gameData.clues<3)gameData.clues+=option.effects[key];
+            });msg+=" "+getEffectsText(option.effects,true)}
+            showToast(msg);document.getElementById('eventModal').style.display='none';
+            // 随机事件关闭后显示本周结果
+            if(gameData._pendingWeekResult){gameData._pendingWeekResult();gameData._pendingWeekResult=null}
+        });
+        opts.appendChild(el);
+    });
+    document.getElementById('eventModal').style.display='flex';
+}
+
+// ==================== 购买物品 ====================
+function buyItem(item){
+    const itemData=shopItems[item];if(!itemData)return;
+    if(gameData.money<itemData.cost){showToast("钱不够了！去打工赚钱吧！");return}
+    gameData.money-=itemData.cost;gameData.shopBuyCount++;
+    if(itemData.risk&&Math.random()<0.3){gameData.charm=Math.max(0,gameData.charm-5);showToast("😱 A货被识破了！气质-5")}
+    Object.keys(itemData.effect).forEach(key=>{
+        if(['beauty','charm','knowledge','art'].includes(key))gameData[key]=Math.max(0,Math.min(100,gameData[key]+itemData.effect[key]));
+        if(key==='energy')gameData.energy=Math.max(0,Math.min(100,gameData.energy+itemData.effect[key]));
+        if(key==='mood')gameData.mood=Math.max(0,Math.min(100,gameData.mood+itemData.effect[key]));
+    });
+    showToast(`购买了${itemData.name}！${getEffectsText(itemData.effect,true)}`);updateUI();
+}
+
+// ==================== 结局触发 ====================
+function triggerEnding(){
+    if(gameData.gameEnded)return;gameData.gameEnded=true;
+    let ending=endings[endings.length-1]; // 默认普通结局
+    for(const e of endings){if(e.check()){ending=e;break}}
+    document.getElementById('endingIcon').textContent=ending.icon;
+    document.getElementById('endingTitle').textContent=ending.title;
+    document.getElementById('endingDesc').textContent=ending.desc;
+    document.getElementById('endingModal').style.display='flex';
+    // 记录剧情
+    const sl=document.getElementById('storyList');const div=document.createElement('div');div.className='story-item glass-card';
+    div.innerHTML=`<div class="story-title"><i class="fas fa-flag-checkered"></i> 结局：${ending.title}</div><div class="story-desc">${ending.desc}</div>`;
+    sl.appendChild(div);
+}
+
+// ==================== 剧情弹窗 & 徽章 ====================
+function showStoryPopup(node){
+    const iconMap={'fas fa-sparkles':'✨','fas fa-crown':'👑','fas fa-wine-glass-alt':'🍷','fas fa-key':'🔑','fas fa-piano':'🎹','fas fa-gem':'💎','fas fa-user-secret':'🕵️','fas fa-unlock':'🔓'};
+    document.getElementById('storyPopupIcon').textContent=iconMap[node.icon]||'📖';
+    document.getElementById('storyPopupTitle').textContent='新剧情解锁：'+node.title;
+    document.getElementById('storyPopupDesc').textContent=node.desc;
+    document.getElementById('storyModal').style.display='flex';
+}
+// 依次弹出待显示的剧情（本周结果关闭后调用）
+function showPendingStoryPopups(){
+    if(!gameData._pendingStoryPopups||gameData._pendingStoryPopups.length===0)return;
+    const node=gameData._pendingStoryPopups.shift();
+    showStoryPopup(node);
+}
+function addStoryBadge(){
+    const btn=document.getElementById('navStoryBtn');
+    if(btn.querySelector('.nav-badge'))return;
+    const badge=document.createElement('span');badge.className='nav-badge';badge.textContent='!';btn.appendChild(badge);
+}
+function clearStoryBadge(){
+    const badge=document.getElementById('navStoryBtn').querySelector('.nav-badge');
+    if(badge)badge.remove();
+}
+
+// ==================== 页面切换 ====================
+function switchPage(pageId){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelector(`.nav-btn[data-page="${pageId}"]`).classList.add('active');
+    if(pageId==='pageStory')clearStoryBadge();
+}
+
+// ==================== 初始化 ====================
+function initGame(){
+    createSakura();renderShop();renderActivityGrid();renderNPCList();
+    if(!gameData.tutorialSeen){setTimeout(()=>{document.getElementById('tutorialModal').style.display='flex';gameData.tutorialSeen=true},500)}
+    updateUI();drawRadar();
+    // 底部导航
+    document.querySelectorAll('.nav-btn').forEach(btn=>{btn.addEventListener('click',()=>switchPage(btn.dataset.page))});
+    // 属性面板折叠
+    document.getElementById('attrToggle').addEventListener('click',()=>{
+        document.getElementById('attrToggle').classList.toggle('open');
+        document.getElementById('attrBody').classList.toggle('open');
+        if(document.getElementById('attrBody').classList.contains('open'))setTimeout(drawRadar,100);
+    });
+    // 女主名
+    document.getElementById('heroineName').addEventListener('input',()=>{gameData.heroineName=document.getElementById('heroineName').value||"铁柱";updateUI()});
+    // 模态框关闭
+    document.getElementById('closeEventModal').addEventListener('click',()=>{document.getElementById('eventModal').style.display='none';if(gameData._pendingWeekResult){gameData._pendingWeekResult();gameData._pendingWeekResult=null}});
+    document.getElementById('closeActivityModal').addEventListener('click',()=>{document.getElementById('activityModal').style.display='none';showPendingStoryPopups()});
+    document.getElementById('closeBanquetModal').addEventListener('click',()=>{document.getElementById('banquetModal').style.display='none'});
+    document.getElementById('closePuzzleModal').addEventListener('click',()=>{document.getElementById('puzzleModal').style.display='none'});
+    document.getElementById('closeTutorialModal').addEventListener('click',()=>{document.getElementById('tutorialModal').style.display='none'});
+    document.getElementById('closeSeasonEvent').addEventListener('click',()=>{document.getElementById('seasonEventModal').style.display='none'});
+    document.getElementById('closeNpcModal').addEventListener('click',()=>{document.getElementById('npcModal').style.display='none'});
+    document.getElementById('closeStoryModal').addEventListener('click',()=>{document.getElementById('storyModal').style.display='none';showPendingStoryPopups()});
+    document.getElementById('storyPopupOk').addEventListener('click',()=>{document.getElementById('storyModal').style.display='none';showPendingStoryPopups()});
+    // 解谜按钮
+    document.getElementById('puzzleBtn').addEventListener('click',()=>{if(gameData.clues>=3&&!gameData.achievements.puzzle){document.getElementById('puzzleModal').style.display='flex';gameData.charm=Math.min(100,gameData.charm+10);gameData.achievements.puzzle=true;updateUI()}});
+    // 点击模态框外部关闭
+    ['banquetModal','puzzleModal','tutorialModal','seasonEventModal','npcModal'].forEach(id=>{
+        const modal=document.getElementById(id);modal.addEventListener('click',(e)=>{if(e.target===modal)modal.style.display='none'});
+    });
+    // eventModal外部点击关闭时触发本周结果
+    const evtModal=document.getElementById('eventModal');evtModal.addEventListener('click',(e)=>{if(e.target===evtModal){evtModal.style.display='none';if(gameData._pendingWeekResult){gameData._pendingWeekResult();gameData._pendingWeekResult=null}}});
+    // activityModal外部点击关闭时也触发剧情弹窗
+    const actModal=document.getElementById('activityModal');actModal.addEventListener('click',(e)=>{if(e.target===actModal){actModal.style.display='none';showPendingStoryPopups()}});
+    // storyModal外部点击关闭时继续弹出下一个剧情
+    const stModal=document.getElementById('storyModal');stModal.addEventListener('click',(e)=>{if(e.target===stModal){stModal.style.display='none';showPendingStoryPopups()}});
+}
+document.addEventListener('DOMContentLoaded',initGame);
+</script>
+</body>
+</html>
